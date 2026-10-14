@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Mock from '../components/Mock.astro';
+import Cta from '../components/Cta.astro';
+const mods = [
+  { id: 'applications', t: 'Applications', b: ['Institution and individual applicant registration','Study registration and submission packages: initial, amendment (substantial or minor) and other configurable types','Document upload with completeness checklists','Configurable required fields'] },
+  { id: 'review', t: 'Review', b: ['Reviewer assignment and invitations with accept or decline','Reviewer scoping: reviewers see only what they are assigned','A review form with configurable opinions (e.g. Satisfactory / Requires clarification / Not satisfactory)','Opinions stay blind until submitted','Secretariat sees "X of Y responded" at a glance'] },
+  { id: 'meetings', t: 'Meetings', b: ['Committee meetings linked to the studies on the agenda','A schedule and calendar with versioning'] },
+  { id: 'decisions', t: 'Decisions & letters', b: ['Configurable decision outcomes','Approval letters with versions and signed-file upload','Formal query letters','Public verification pages for letters, queries and invoices'] },
+  { id: 'communications', t: 'Communications', b: ['Study messages kept with the study record','In-app and email notifications','Editable notification templates'] },
+  { id: 'billing', t: 'Billing (optional)', b: ['Off by default; switch it on if your committee charges fees','Fee schedule by category and submission type, with proforma invoices','Payment channels, proof of payment and confirmation','Waivers, refunds, receipts (multi-currency) and CSV exports','Choose whether payment comes before or after review'] },
+  { id: 'reports', t: 'Reports & audit', b: ['Reports and metrics on submissions and turnaround','An audit log of key actions that administrators can review','CSV exports'] },
+  { id: 'admin', t: 'Administration', b: ['Platform settings: committee name, letterhead, reference prefixes','Roles and capabilities','Catalogs and checklists','User management and onboarding documents'] },
+];
+---
+<Base title="Product" description="VERDICT modules: applications, review, meetings, decisions and verifiable letters, communications, optional billing, reports, audit log and administration.">
+  <PageHero eyebrow="Product" title="Everything a research ethics committee runs on." sub="Eight modules that share one study record, from first submission to the final signed letter and every amendment after it.">
+    <nav class="mt-8 flex flex-wrap gap-2 text-sm">{mods.map(m => <a href={`#${m.id}`} class="rounded-full border border-white/20 px-3 py-1.5 hover:bg-white/10">{m.t}</a>)}</nav>
+  </PageHero>
+  {mods.map((m, i) => (
+    <section id={m.id} class:list={['scroll-mt-20', i % 2 ? 'bg-slate-50' : '']}><div class="wrap py-16 grid lg:grid-cols-2 gap-10 items-center">
+      <div class:list={[i % 2 && 'lg:order-2']}><p class="eyebrow">Module {i + 1}</p><h2 class="h2 mt-2">{m.t}</h2><ul class="mt-6 space-y-3">{m.b.map(b => <li class="check">{b}</li>)}</ul></div>
+      <Mock label={m.t} rows={m.b.slice(0, 4)} />
+    </div></section>
+  ))}
+  <Cta />
+</Base>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+const steps = [
+  ['Your own deployment','We create a dedicated deployment and database for your committee. Your data is never stored alongside another committee\'s.'],
+  ['Your own address','Your committee gets its own subdomain, such as yourcommittee.verdictethics.com.'],
+  ['Branding, forms and fees','We configure your letterhead, reference prefixes, submission types, required fields, checklists and, if you charge them, fees.'],
+  ['Import your users','Secretariat, Chair, reviewers and existing applicants are added with the right roles.'],
+  ['Train your team','We walk your secretariat, reviewers and applicants through the system, with onboarding documents to keep.'],
+  ['Go live','Open submissions. We stay on hand for questions and changes as your processes evolve.'],
+];
+---
+<Base title="How it works" description="How a committee goes live on VERDICT: its own deployment and database, its own subdomain, configuration, user import, training and launch.">
+  <PageHero eyebrow="How it works" title="From first call to live submissions." sub="Onboarding is done with you, not left to you. Here is what happens." />
+  <section class="wrap py-20">
+    <ol class="relative border-l-2 border-brand-light ml-4 space-y-10">
+      {steps.map(([t, d], i) => <li class="pl-10 relative"><span class="absolute -left-[1.15rem] top-0 h-9 w-9 rounded-full bg-brand text-white font-bold grid place-items-center">{i + 1}</span><h2 class="text-xl font-semibold text-navy">{t}</h2><p class="mt-2 max-w-2xl">{d}</p></li>)}
+    </ol>
+  </section>
+  <section id="sign-in" class="bg-slate-50 scroll-mt-20"><div class="wrap py-14 max-w-3xl">
+    <h2 class="h2">Looking to sign in?</h2>
+    <p class="mt-4">Each committee has its own VERDICT address. Use the link your committee gave you, usually <strong>yourcommittee.verdictethics.com</strong>. If you are not sure, ask your committee's secretariat.</p>
+  </div></section>
+  <Cta />
+</Base>

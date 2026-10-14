@@ -1,0 +1,61 @@
+---
+import '../styles.css';
+import { SITE } from '../config';
+interface Props { title: string; description?: string; noindex?: boolean }
+const { title, description = SITE.description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const fullTitle = title === 'Home' ? 'VERDICT | Research ethics review software for committees and IRBs' : `${title} | VERDICT`;
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'VERDICT', url: SITE.url, logo: `${SITE.url}/verdict-logo.png`, email: SITE.email },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'VERDICT', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: SITE.url, description: SITE.description },
+];
+const nav = [['Product','/product'],['How it works','/how-it-works'],['Security','/security'],['Pricing','/pricing'],['Contact','/contact']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex,nofollow" />}
+  <link rel="icon" type="image/png" href="/verdict-logo.png" />
+  <meta property="og:type" content="website" /><meta property="og:title" content={fullTitle} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={`${SITE.url}/verdict-logo.png`} />
+  <meta name="twitter:card" content="summary" /><meta name="twitter:title" content={fullTitle} /><meta name="twitter:description" content={description} />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <!-- TODO: add Cloudflare Web Analytics beacon once the domain is live -->
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-700 antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-3 focus:bg-white">Skip to content</a>
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="wrap flex items-center justify-between h-16">
+      <a href="/" class="flex items-center gap-2" aria-label="VERDICT home"><img src="/verdict-logo.png" alt="VERDICT" class="h-9 w-auto" /></a>
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium" aria-label="Main">
+        {nav.map(([l,h]) => <a href={h} class:list={['hover:text-brand', Astro.url.pathname.startsWith(h) && 'text-brand']}>{l}</a>)}
+      </nav>
+      <div class="hidden lg:flex items-center gap-4">
+        <a href="/how-it-works#sign-in" class="text-sm text-slate-500 hover:text-brand">Committee sign-in</a>
+        <a href="/contact" class="btn-primary">Book a demo</a>
+      </div>
+      <details class="lg:hidden relative">
+        <summary class="list-none cursor-pointer p-2 rounded border border-slate-300" aria-label="Menu">☰</summary>
+        <div class="absolute right-0 mt-2 w-56 bg-white shadow-lg rounded-xl p-3 flex flex-col gap-2 text-sm">
+          {nav.map(([l,h]) => <a href={h} class="p-2 rounded hover:bg-slate-100">{l}</a>)}
+          <a href="/contact" class="btn-primary text-center">Book a demo</a>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main id="main" class="flex-1"><slot /></main>
+  <footer class="bg-navy text-slate-300 text-sm">
+    <div class="wrap py-12 grid gap-8 md:grid-cols-4">
+      <div><img src="/verdict-logo-white.png" alt="VERDICT" class="h-9 w-auto mb-3" /><p>Ethics review, from submission to signed letter.</p></div>
+      <div><p class="font-semibold text-white mb-2">Product</p><ul class="space-y-1"><li><a href="/product">Features</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/security">Security</a></li><li><a href="/pricing">Pricing</a></li></ul></div>
+      <div><p class="font-semibold text-white mb-2">Company</p><ul class="space-y-1"><li><a href="/contact">Contact &amp; demo</a></li><li><a href="/privacy">Privacy notice</a></li><li><a href="/terms">Terms of use</a></li></ul></div>
+      <div><p class="font-semibold text-white mb-2">Get in touch</p><a href={`mailto:${SITE.email}`} class="break-all hover:text-white">{SITE.email}</a><p class="mt-3 text-slate-400">Committee sign-in? Use your committee's own address, e.g. <span class="text-slate-200">yourcommittee.verdictethics.com</span>.</p></div>
+    </div>
+    <!-- TODO: add legal entity name and country once confirmed by Collo -->
+    <div class="border-t border-navy-700"><div class="wrap py-5 text-slate-400">© {new Date().getFullYear()} VERDICT. All rights reserved.</div></div>
+  </footer>
+</body>
+</html>

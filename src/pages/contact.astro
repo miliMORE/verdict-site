@@ -1,0 +1,55 @@
+---
+export const prerender = false; // reads TURNSTILE_SITE_KEY at runtime
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../config';
+const siteKey = process.env.TURNSTILE_SITE_KEY || '';
+const topic = Astro.url.searchParams.get('topic') || '';
+const presets: Record<string, string> = { security: 'Please send me your security pack.', pricing: 'I would like a quote for our committee.' };
+const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('VERDICT demo request')}`;
+---
+<Base title="Contact & book a demo" description="Book a VERDICT demo or ask a question. We reply to every enquiry.">
+  <PageHero eyebrow="Contact" title="Book a demo or ask us anything." sub="Tell us about your committee and we'll get back to you, usually within two working days." />
+  <section class="wrap py-16 grid lg:grid-cols-3 gap-10">
+    <form id="contact-form" class="lg:col-span-2 card grid sm:grid-cols-2 gap-5" method="post" action="/api/contact" novalidate>
+      <label class="block">Name *<input class="field mt-1" name="name" required autocomplete="name" maxlength="120" /></label>
+      <label class="block">Work email *<input class="field mt-1" type="email" name="email" required autocomplete="email" maxlength="200" /></label>
+      <label class="block">Organisation *<input class="field mt-1" name="organisation" required autocomplete="organization" maxlength="200" /></label>
+      <label class="block">Role *<select class="field mt-1" name="role" required><option value="">Choose…</option>{['Chair','Secretariat','Reviewer','IT','Other'].map(r => <option>{r}</option>)}</select></label>
+      <label class="block">Country *<input class="field mt-1" name="country" required autocomplete="country-name" placeholder="e.g. Kenya" maxlength="100" /></label>
+      <label class="block">Committee size (optional)<select class="field mt-1" name="size"><option value="">Choose…</option><option>Under 10 members</option><option>10–25 members</option><option>Over 25 members</option></select></label>
+      <label class="block sm:col-span-2">Message<textarea class="field mt-1" name="message" rows="5" maxlength="5000">{presets[topic] || ''}</textarea></label>
+      <input type="hidden" name="topic" value={topic} />
+      <div class="hidden" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <label class="sm:col-span-2 flex gap-3 items-start text-sm"><input type="checkbox" name="consent" value="yes" required class="mt-1 h-4 w-4" /><span>I agree that VERDICT may use these details to respond to my enquiry, as described in the <a href="/privacy" class="text-brand underline">privacy notice</a>. *</span></label>
+      {siteKey && <div class="sm:col-span-2"><div class="cf-turnstile" data-sitekey={siteKey}></div></div>}
+      <div class="sm:col-span-2 flex flex-wrap items-center gap-4"><button class="btn-primary" type="submit">Send request</button><p id="form-status" role="status" aria-live="polite" class="text-sm"></p></div>
+    </form>
+    <aside class="space-y-6">
+      <div class="card"><h2 class="font-semibold text-navy text-lg">Prefer email?</h2><p class="mt-2 text-sm">Write to us directly at</p><a href={mailto} class="text-brand font-medium break-all">{SITE.email}</a></div>
+      <div class="card"><h2 class="font-semibold text-navy text-lg">What happens next</h2><ul class="mt-3 space-y-2 text-sm"><li class="check">We reply to arrange a time</li><li class="check">A 30-minute walkthrough, tailored to your workflow</li><li class="check">A proposal for your committee</li></ul></div>
+    </aside>
+  </section>
+  {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <script define:vars={{ mailto, email: SITE.email }}>
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      status.className = 'text-sm text-slate-600'; status.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/contact', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) { form.reset(); status.className = 'text-sm text-accent-dark font-medium'; status.textContent = 'Thank you, we have received your request and will be in touch.'; return; }
+        throw new Error(data.error || 'Something went wrong.');
+      } catch (err) {
+        status.className = 'text-sm text-red-700';
+        status.innerHTML = '';
+        status.append(document.createTextNode((err.message || 'We could not send your request.') + ' Please email us at '));
+        const a = document.createElement('a'); a.href = mailto; a.textContent = email; a.className = 'underline font-medium'; status.append(a, '.');
+      }
+      if (window.turnstile) window.turnstile.reset();
+    });
+  </script>
+</Base>

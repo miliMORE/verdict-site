@@ -1,0 +1,8 @@
+---
+const { title = 'See VERDICT with your own workflow', sub = 'Book a 30-minute walkthrough. We will show you submissions, review, meetings and letters, set up the way your committee works.' } = Astro.props;
+---
+<section class="bg-gradient-to-br from-brand to-brand-dark text-white"><div class="wrap py-16 text-center">
+  <h2 class="text-3xl sm:text-4xl font-bold">{title}</h2>
+  <p class="mt-4 max-w-2xl mx-auto text-white/90">{sub}</p>
+  <div class="mt-8 flex flex-wrap justify-center gap-3"><a href="/contact" class="inline-flex rounded-lg bg-white px-6 py-3 font-semibold text-brand-dark hover:bg-slate-100">Book a demo</a><a href="/how-it-works" class="btn-ghost">See how it works</a></div>
+</div></section>

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+const items = [
+  ['Separate deployment and database per committee','Each committee runs on its own deployment with its own database. One committee\'s data is never stored with another\'s.'],
+  ['Hosting','VERDICT is hosted on Railway. The region is chosen per committee from the regions Railway offers (US, EU and Southeast Asia). In-country hosting is not available on Railway today; if your committee needs it, talk to us and we can discuss options.'],
+  ['Access control','Role-based permissions with configurable capabilities, sign-in attempt limits, password history and password reset.'],
+  ['Audit trail','Key actions are recorded in an audit log that administrators can review.'],
+  ['Verifiable documents','Approval letters, query letters and invoices can be checked by anyone on a public verification page.'],
+  ['Encryption in transit','All traffic to VERDICT is served over HTTPS.'],
+];
+---
+<Base title="Security & data protection" description="How VERDICT protects committee data: a separate deployment and database per committee, role-based access, audit log, verifiable documents and HTTPS.">
+  <PageHero eyebrow="Security & data protection" title="Plain facts about how we protect your data." sub="We only describe what is true today. If you need more detail for a vendor review, ask us." />
+  <section class="wrap py-16 grid md:grid-cols-2 gap-6">
+    {items.map(([t, d]) => <div class="card"><h2 class="text-lg font-semibold text-navy"><span class="text-accent-dark mr-2">✓</span>{t}</h2><p class="mt-2">{d}</p></div>)}
+    <!-- TODO [verify]: mention encryption at rest only after confirming Railway's current statement. -->
+    <!-- TODO [verify]: describe backups only once Railway backups + off-platform pg_dump are set up and a restore has been tested. -->
+    <!-- TODO [only once drafted]: controller/processor roles, DPA and sub-processor list (Railway, email provider) available on request. -->
+  </section>
+  <section class="bg-slate-50"><div class="wrap py-16 max-w-3xl">
+    <h2 class="h2">Regulations and your obligations</h2>
+    <p class="mt-4">VERDICT is designed to support committees' own record-keeping obligations, for example under the Common Rule, ICH E6(R3) principles, GDPR or national data protection laws such as Kenya's Data Protection Act. Compliance remains the committee's responsibility; we provide documentation for your vendor review.</p>
+    <p class="mt-4 text-sm text-slate-500">VERDICT does not claim any third-party certification.</p>
+    <a href="/contact?topic=security" class="btn-primary mt-8">Request our security pack</a>
+  </div></section>
+</Base>

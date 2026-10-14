@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Mock from '../components/Mock.astro';
+import Cta from '../components/Cta.astro';
+import { FLAGS, TESTIMONIAL } from '../config';
+const chips = ['Configurable workflows','Verifiable letters','Full audit trail','Separate database per committee'];
+const exps = [
+  { t: 'Applicants', d: 'Register as an institution or individual, submit studies and amendments, upload documents against a clear checklist, and follow every step without chasing the secretariat.' },
+  { t: 'Reviewers', d: 'Accept or decline invitations, see only the studies assigned to you, and record your opinion in a structured form. Opinions stay blind until submitted.' },
+  { t: 'Secretariat & Chair', d: 'Screen submissions, assign reviewers, track "X of Y responded", run meetings, record decisions and issue versioned, verifiable letters.' },
+];
+const steps = ['Submit','Screen','Assign','Review','Meet','Decide','Letter','Monitor & amend'];
+const roles = [
+  { id: 'chair', t: 'Chair', b: ['See every study and its status at a glance','Record decisions with your committee\'s own outcomes','Sign off versioned approval letters'] },
+  { id: 'sec', t: 'Secretariat', b: ['Completeness checklists before review starts','Assign reviewers and see who has responded','Schedule meetings and send formal query letters'] },
+  { id: 'rev', t: 'Reviewer', b: ['Accept or decline invitations in one click','A focused review form with configurable opinions','Your opinion stays blind to others until submitted'] },
+  { id: 'app', t: 'Applicant', b: ['Clear required fields and document checklists','Study messages instead of scattered email','Track every submission from receipt to letter'] },
+  { id: 'it', t: 'IT & Data protection', b: ['One isolated deployment and database per committee','Role-based access and an audit log','Sign-in attempt limits, password history and reset'] },
+];
+---
+<Base title="Home">
+  <section class="bg-navy text-white overflow-hidden">
+    <div class="wrap grid lg:grid-cols-2 gap-12 items-center py-16 sm:py-24">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wider text-accent mb-4">Research ethics management software</p>
+        <h1 class="h1">Ethics review, from submission to signed letter.</h1>
+        <p class="mt-6 text-lg text-slate-300 max-w-xl">VERDICT gives ethics committees, RECs and IRBs one place for applications, reviewer assignment, meetings, decisions and verifiable letters. Built in Kenya, for committees in East Africa and beyond.</p>
+        <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Book a demo</a><a href="/how-it-works" class="btn-ghost">See how it works</a></div>
+        <p class="mt-6 text-sm text-slate-400">Already in use by VIBRI ESRC.</p>
+      </div>
+      <Mock label="Study timeline" />
+    </div>
+  </section>
+
+  <section class="border-b border-slate-200 bg-slate-50"><div class="wrap py-6">
+    <ul class="flex flex-wrap justify-center gap-3">{chips.map(c => <li class="rounded-full bg-white border border-slate-200 px-4 py-2 text-sm font-medium text-navy shadow-sm"><span class="text-accent-dark mr-1.5">✓</span>{c}</li>)}</ul>
+  </div></section>
+
+  <section class="wrap py-20">
+    <p class="eyebrow">Three connected experiences</p>
+    <h2 class="h2 mt-2 max-w-2xl">Everyone in the review works from the same record.</h2>
+    <div class="mt-10 grid md:grid-cols-3 gap-6">{exps.map((e, i) => <div class="card"><div class="h-10 w-10 rounded-lg bg-brand-light text-brand font-bold grid place-items-center mb-4">{i + 1}</div><h3 class="text-xl font-semibold text-navy">{e.t}</h3><p class="mt-2">{e.d}</p></div>)}</div>
+  </section>
+
+  <section class="bg-slate-50"><div class="wrap py-20">
+    <p class="eyebrow">The workflow</p>
+    <h2 class="h2 mt-2">One path, every step recorded.</h2>
+    <ol class="mt-10 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">{steps.map((s, i) => <li class="card !p-4 text-center"><span class="block text-xs font-semibold text-brand">Step {i + 1}</span><span class="font-semibold text-navy">{s}</span></li>)}</ol>
+  </div></section>
+
+  <section class="wrap py-20">
+    <p class="eyebrow">Built for every role</p>
+    <h2 class="h2 mt-2">Real impact, role by role.</h2>
+    <div class="mt-8">
+      <div role="tablist" class="flex flex-wrap gap-2" aria-label="Roles">
+        {roles.map((r, i) => <button role="tab" id={`tab-${r.id}`} aria-controls={`panel-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} class="tab rounded-full px-4 py-2 text-sm font-semibold border border-slate-300 aria-selected:bg-brand aria-selected:text-white aria-selected:border-brand">{r.t}</button>)}
+      </div>
+      {roles.map((r, i) => (
+        <div role="tabpanel" id={`panel-${r.id}`} aria-labelledby={`tab-${r.id}`} hidden={i !== 0} class="mt-8 grid lg:grid-cols-2 gap-10 items-center">
+          <ul class="space-y-4 text-lg">{r.b.map(b => <li class="check">{b}</li>)}</ul>
+          <Mock label={`${r.t} view`} rows={r.b} />
+        </div>
+      ))}
+    </div>
+  </section>
+  <script>
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const select = (t: HTMLButtonElement) => { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on; }); };
+    tabs.forEach((t, i) => { t.addEventListener('click', () => select(t)); t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); } }); });
+  </script>
+
+  {FLAGS.showTestimonial && (
+    <section class="bg-accent-light"><div class="wrap py-16 max-w-3xl text-center">
+      <blockquote class="text-2xl font-medium text-navy">“{TESTIMONIAL.quote}”</blockquote>
+      <p class="mt-4 font-semibold text-accent-dark">{TESTIMONIAL.org}</p>
+    </div></section>
+  )}
+
+  <section class="bg-navy text-white"><div class="wrap py-20 grid lg:grid-cols-2 gap-10 items-center">
+    <div><p class="text-sm font-semibold uppercase tracking-wider text-accent">Security & data protection</p><h2 class="text-3xl sm:text-4xl font-bold mt-2">Your committee's data, kept to itself.</h2><p class="mt-4 text-slate-300">Every committee gets its own deployment and its own database. Access is role-based, key actions are written to an audit log, and every letter can be checked on a public verification page.</p><a href="/security" class="btn-ghost mt-6">Read about security</a></div>
+    <ul class="grid sm:grid-cols-2 gap-4">{['Separate database per committee','Role-based permissions','Audit log for administrators','Encryption in transit (HTTPS)'].map(x => <li class="rounded-xl bg-navy-800 border border-navy-700 p-5"><span class="text-accent mr-2">✓</span>{x}</li>)}</ul>
+  </div></section>
+
+  <section class="wrap py-20">
+    <p class="eyebrow">Run your committee your way</p>
+    <h2 class="h2 mt-2 max-w-2xl">Configured to your rules, not the other way round.</h2>
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {[['Catalogs','Submission types, decision outcomes and review opinions that match your SOPs.'],['Fields & checklists','Choose required fields and the documents each submission type needs.'],['Fees (optional)','A fee schedule by category and submission type, invoices, waivers and receipts, in your local currency.'],['Letterhead & references','Your committee name, letterhead and reference prefixes on every document.']].map(([t,d]) => <div class="card"><h3 class="font-semibold text-navy text-lg">{t}</h3><p class="mt-2 text-sm">{d}</p></div>)}
+    </div>
+  </section>
+  <Cta />
+</Base>

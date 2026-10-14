@@ -1,0 +1,15 @@
+---
+// Underscore prefix keeps Astro from routing it. Rename to vibri.astro to publish.
+// DRAFT ONLY. Not linked, excluded from the sitemap, noindex.
+// Do not publish until Collo has written permission (and VIBRI ESRC approves the wording).
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { FLAGS, TESTIMONIAL } from '../../config';
+---
+<Base title="First committee: VIBRI ESRC (draft)" noindex>
+  <PageHero eyebrow="Draft · not published" title="VIBRI ESRC: the first committee on VERDICT" sub="TODO: story copy to be written and approved by VIBRI ESRC." />
+  <section class="wrap py-16 max-w-3xl">
+    <p>TODO: background, what they needed, how they use VERDICT. No statistics unless VIBRI ESRC provides and approves them.</p>
+    {FLAGS.showTestimonial && <blockquote class="mt-8 border-l-4 border-accent pl-5 text-xl text-navy">“{TESTIMONIAL.quote}” <span class="block mt-2 text-base font-semibold text-accent-dark">{TESTIMONIAL.org}</span></blockquote>}
+  </section>
+</Base>
