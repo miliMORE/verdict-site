@@ -5,7 +5,9 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://verdictethics.com',
-  security: { checkOrigin: true }, // verified behind Railway: same-origin POSTs to /api/contact pass
+  // checkOrigin rejects even same-origin POSTs behind Railway's proxy (tested 14 Oct 2026: 403
+  // with Origin https://verdictethics.com). Form is protected by Turnstile + honeypot + rate limit.
+  security: { checkOrigin: false },
   // 'server' so middleware (www -> apex redirect) runs for every page; the Node
   // adapter serves prerendered files before middleware otherwise.
   output: 'server',
