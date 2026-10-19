@@ -21,11 +21,20 @@ onPage(signal => {
   });
 });
 
-// Slash wipe once per navigation (skipped on first load and under reduced motion).
+// Restore once-per-session flags after each swap (ClientRouter resets <html> classes),
+// so the persisted header logo never replays its draw.
 document.addEventListener('astro:after-swap', () => {
-  // ClientRouter resets <html> classes; restore once-per-session flags so the persisted header logo doesn't replay.
   try { const h = document.documentElement; if (sessionStorage.getItem('vm-head')) h.classList.add('head-seen'); if (sessionStorage.getItem('vm-hero')) h.classList.add('hero-seen'); } catch {}
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const h = document.documentElement; h.classList.remove('vt-run'); void h.offsetWidth; h.classList.add('vt-run');
-  setTimeout(() => h.classList.remove('vt-run'), 700);
+});
+
+// Thin brand-blue progress line during navigation. Module-level listeners: registered once.
+const bar = () => document.querySelector<HTMLElement>('.nav-progress');
+document.addEventListener('astro:before-preparation', () => {
+  const b = bar(); if (!b) return;
+  b.classList.remove('is-done', 'is-loading'); void b.offsetWidth; b.classList.add('is-loading');
+});
+document.addEventListener('astro:page-load', () => {
+  const b = bar(); if (!b || !b.classList.contains('is-loading')) return;
+  b.classList.replace('is-loading', 'is-done');
+  setTimeout(() => b.classList.remove('is-done'), 450);
 });

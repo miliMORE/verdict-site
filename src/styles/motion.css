@@ -142,17 +142,18 @@ html.head-seen .logo:hover .head-mark .hm-slash { animation: hm-draw var(--dur-b
   .tile-mark { transition: none; }
 }
 
-/* ---------- PR4: view transitions ---------- */
+/* ---------- PR4: view transitions (formal: quick crossfade + header progress line) ---------- */
 @keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
-::view-transition-old(root) { animation: 160ms ease-in both vt-out; }
-::view-transition-new(root) { animation: 320ms var(--ease-verdict) 60ms both vt-in; }
-/* One slash wipe across the viewport per navigation, at the official angle (transform only). */
-.vt-slash { position: fixed; z-index: 60; left: 50%; top: 50%; width: 6px; height: 160vmax; margin: -80vmax 0 0 -3px; border-radius: 3px; pointer-events: none;
-  background: linear-gradient(#84bd00, rgba(132,189,0,.0)); opacity: 0; transform: translateX(-75vw) rotate(calc(90deg - var(--slash-angle))); view-transition-name: vt-slash; }
-html.vt-run .vt-slash { animation: vt-slash 520ms var(--ease-verdict) both; }
-@keyframes vt-slash { 0% { opacity: .0; transform: translateX(-75vw) rotate(calc(90deg - var(--slash-angle))); } 15% { opacity: .55; } 85% { opacity: .55; } 100% { opacity: 0; transform: translateX(75vw) rotate(calc(90deg - var(--slash-angle))); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(4px); } }
+::view-transition-old(root) { animation: 200ms ease-out both vt-out; }
+::view-transition-new(root) { animation: 200ms var(--ease-verdict) both vt-in; }
+.nav-progress { position: fixed; z-index: 60; left: 0; top: 0; width: 100%; height: 2px; background: #0082ba; pointer-events: none;
+  transform-origin: left center; transform: scaleX(0); opacity: 0; view-transition-name: nav-progress; }
+.nav-progress.is-loading { opacity: 1; transform: scaleX(.8); transition: transform 1.6s var(--ease-verdict), opacity var(--dur-fast); }
+.nav-progress.is-done { opacity: 0; transform: scaleX(1); transition: transform var(--dur-fast) ease-out, opacity 240ms ease-out 140ms; }
+::view-transition-old(nav-progress), ::view-transition-new(nav-progress) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  .vt-slash { display: none; }
+  .nav-progress.is-loading { transform: scaleX(1); transition: none; }
+  .nav-progress.is-done { transition: none; }
 }
