@@ -77,3 +77,6 @@ html.hero-seen .hero-mark * { animation: none !important; }
   .mark-divider .md-slash path { stroke-dashoffset: 0; transition: none; }
   .cursor-glow, .mark-pattern .mp-bright { display: none; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .hero-mark *, .page-mark *, .tab::after { animation: none !important; }
+}
