@@ -16,3 +16,64 @@
 .logo .logo-tile { transition: transform var(--dur-fast) var(--ease-verdict); }
 .logo:hover .logo-tile { transform: translateY(-1px); }
 @keyframes slash-strike { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ---------- PR2: hero draw ---------- */
+.hero-mark { overflow: visible; }
+.hero-mark .hm-badge { stroke-dasharray: 1; animation: hm-draw 900ms var(--ease-verdict) both; }
+.hero-mark .hm-fill { animation: hm-fade 500ms ease-out 1600ms both; }
+.hero-mark .hm-line { transform-box: fill-box; transform-origin: left center; animation: hm-line 420ms var(--ease-verdict) calc(700ms + var(--i) * 120ms) both; }
+.hero-mark .hm-slash { stroke-dasharray: 1; animation: hm-draw 500ms cubic-bezier(.215,.61,.355,1) 1250ms both; }
+.hero-mark .hm-word { transform-box: fill-box; transform-origin: center; animation: hm-word 450ms var(--ease-verdict) 1700ms both; }
+html.hero-seen .hero-mark * { animation: none !important; }
+@keyframes hm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hm-line { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes hm-word { from { transform: scaleX(1.25); opacity: 0; letter-spacing: .4em; } to { transform: none; opacity: 1; } }
+
+/* ---------- PR2: recurring strokes ---------- */
+.mark-stroke { position: relative; padding-bottom: 10px; display: inline-block; }
+.mark-stroke::after { content: ""; position: absolute; left: 0; bottom: 0; width: 44px; height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 8'%3E%3Cpath d='M0 2.5h32M0 6h32' stroke='%230082ba' stroke-width='1.5'/%3E%3Cpath d='M22 0.5 15 7.5' stroke='%2384bd00' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+.mark-corner { position: relative; }
+.mark-corner::before { content: ""; position: absolute; top: 14px; right: 14px; width: 22px; height: 14px; opacity: .8;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14'%3E%3Cpath d='M2 5h18M2 9h18' stroke='%230082ba' stroke-width='1.5'/%3E%3Cpath d='M14 1 8 13' stroke='%2384bd00' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+.tab { position: relative; }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 18px; height: 3px; margin-left: -9px; border-radius: 2px; background: #84bd00;
+  transform: rotate(-30deg); animation: tab-strike var(--dur-base) var(--ease-verdict) both; }
+@keyframes tab-strike { from { transform: rotate(-30deg) scaleX(0); } to { transform: rotate(-30deg) scaleX(1); } }
+
+/* ---------- PR2: pattern + glow ---------- */
+[data-glow] { position: relative; isolation: isolate; }
+[data-glow] > .wrap { position: relative; z-index: 2; }
+.mark-pattern { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.mark-pattern svg { position: absolute; top: -48px; left: -48px; width: calc(100% + 48px); height: calc(100% + 48px); animation: mp-drift 60s linear infinite; }
+.mark-pattern .mp-base { opacity: .04; }
+.mark-pattern .mp-bright { opacity: 0; -webkit-mask-image: radial-gradient(220px at calc(var(--mx, -999px) + 48px) calc(var(--my, -999px) + 48px), #000, transparent);
+  mask-image: radial-gradient(220px at calc(var(--mx, -999px) + 48px) calc(var(--my, -999px) + 48px), #000, transparent); transition: opacity var(--dur-base); }
+.glow-on .mark-pattern .mp-bright { opacity: .22; }
+.mp-paused svg { animation-play-state: paused; }
+@keyframes mp-drift { to { transform: translate(48px, 48px); } }
+.cursor-glow { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0; transition: opacity var(--dur-base);
+  background: radial-gradient(240px at var(--mx, 50%) var(--my, 50%), rgba(132,189,0,.08), rgba(0,130,186,.18) 30%, transparent 100%); }
+.glow-on .cursor-glow { opacity: 1; }
+
+/* ---------- PR2: divider ---------- */
+.mark-divider { position: relative; padding: 0 1.5rem; }
+.md-navy-to-white { background: linear-gradient(#030c1d 50%, #fff 50%); }
+.md-white-to-navy { background: linear-gradient(#fff 50%, #030c1d 50%); }
+.mark-divider .md-line { transform-box: fill-box; transform-origin: center; transform: scaleX(0); transition: transform 700ms var(--ease-verdict); transition-delay: calc(var(--i, 0) * 120ms); }
+.mark-divider .md-slash { position: absolute; left: 50%; top: 0; width: 40px; height: 40px; margin-left: -20px; }
+.mark-divider .md-slash path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 500ms cubic-bezier(.215,.61,.355,1) 650ms; }
+.mark-divider.in .md-line { transform: none; }
+.mark-divider.in .md-slash path { stroke-dashoffset: 0; }
+
+/* Inner-page small mark */
+.page-mark .hm-badge { stroke-dasharray: 1; animation: hm-draw 700ms var(--ease-verdict) both; }
+.page-mark .hm-slash { stroke-dasharray: 1; animation: hm-draw 450ms cubic-bezier(.215,.61,.355,1) 600ms both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-pattern svg { animation: none; }
+  .mark-divider .md-line { transform: none; transition: none; }
+  .mark-divider .md-slash path { stroke-dashoffset: 0; transition: none; }
+  .cursor-glow, .mark-pattern .mp-bright { display: none; }
+}

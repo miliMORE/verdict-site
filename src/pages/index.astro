@@ -2,6 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Mock from '../components/Mock.astro';
 import Cta from '../components/Cta.astro';
+import HeroMark from '../components/HeroMark.astro';
+import MarkPattern from '../components/MarkPattern.astro';
+import CursorGlow from '../components/CursorGlow.astro';
+import MarkDivider from '../components/MarkDivider.astro';
 import { FLAGS, TESTIMONIAL } from '../config';
 const chips = ['Configurable workflows','Verifiable letters','Full audit trail','Separate database per committee'];
 const exps = [
@@ -19,7 +23,8 @@ const roles = [
 ];
 ---
 <Base title="Home">
-  <section class="bg-navy text-white overflow-hidden">
+  <section class="bg-navy text-white overflow-hidden" data-glow>
+    <MarkPattern /><CursorGlow />
     <div class="wrap grid lg:grid-cols-2 gap-12 items-center py-16 sm:py-24">
       <div>
         <p class="text-sm font-semibold uppercase tracking-wider text-accent mb-4">Research ethics management software</p>
@@ -28,7 +33,10 @@ const roles = [
         <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Book a demo</a><a href="/how-it-works" class="btn-ghost">See how it works</a></div>
         <p class="mt-6 text-sm text-slate-400">Already in use by VIBRI ESRC.</p>
       </div>
-      <Mock label="Study timeline" />
+      <div class="relative">
+        <HeroMark class="hidden lg:block absolute -top-10 -right-8 w-[340px] h-auto opacity-90" />
+        <div class="relative z-10 lg:mt-24 lg:mr-16"><Mock label="Study timeline" /></div>
+      </div>
     </div>
   </section>
 
@@ -37,19 +45,20 @@ const roles = [
   </div></section>
 
   <section class="wrap py-20">
-    <p class="eyebrow">Three connected experiences</p>
+    <p class="eyebrow mark-stroke">Three connected experiences</p>
     <h2 class="h2 mt-2 max-w-2xl">Everyone in the review works from the same record.</h2>
-    <div class="mt-10 grid md:grid-cols-3 gap-6">{exps.map((e, i) => <div class="card"><div class="h-10 w-10 rounded-lg bg-brand-light text-brand font-bold grid place-items-center mb-4">{i + 1}</div><h3 class="text-xl font-semibold text-navy">{e.t}</h3><p class="mt-2">{e.d}</p></div>)}</div>
+    <div class="mt-10 grid md:grid-cols-3 gap-6">{exps.map((e, i) => <div class="card mark-corner"><div class="h-10 w-10 rounded-lg bg-brand-light text-brand font-bold grid place-items-center mb-4">{i + 1}</div><h3 class="text-xl font-semibold text-navy">{e.t}</h3><p class="mt-2">{e.d}</p></div>)}</div>
   </section>
 
   <section class="bg-slate-50"><div class="wrap py-20">
-    <p class="eyebrow">The workflow</p>
+    <p class="eyebrow mark-stroke">The workflow</p>
     <h2 class="h2 mt-2">One path, every step recorded.</h2>
     <ol class="mt-10 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">{steps.map((s, i) => <li class="card !p-4 text-center"><span class="block text-xs font-semibold text-brand">Step {i + 1}</span><span class="font-semibold text-navy">{s}</span></li>)}</ol>
   </div></section>
 
+  <MarkDivider />
   <section class="wrap py-20">
-    <p class="eyebrow">Built for every role</p>
+    <p class="eyebrow mark-stroke">Built for every role</p>
     <h2 class="h2 mt-2">Real impact, role by role.</h2>
     <div class="mt-8">
       <div role="tablist" class="flex flex-wrap gap-2" aria-label="Roles">
@@ -76,13 +85,14 @@ const roles = [
     </div></section>
   )}
 
-  <section class="bg-navy text-white"><div class="wrap py-20 grid lg:grid-cols-2 gap-10 items-center">
+  <MarkDivider variant="white-to-navy" />
+  <section class="bg-navy text-white overflow-hidden" data-glow><MarkPattern /><CursorGlow /><div class="wrap py-20 grid lg:grid-cols-2 gap-10 items-center">
     <div><p class="text-sm font-semibold uppercase tracking-wider text-accent">Security & data protection</p><h2 class="text-3xl sm:text-4xl font-bold mt-2">Your committee's data, kept to itself.</h2><p class="mt-4 text-slate-300">Every committee gets its own deployment and its own database. Access is role-based, key actions are written to an audit log, and every letter can be checked on a public verification page.</p><a href="/security" class="btn-ghost mt-6">Read about security</a></div>
     <ul class="grid sm:grid-cols-2 gap-4">{['Separate database per committee','Role-based permissions','Audit log for administrators','Encryption in transit (HTTPS)'].map(x => <li class="rounded-xl bg-navy-800 border border-navy-700 p-5"><span class="text-accent mr-2">✓</span>{x}</li>)}</ul>
   </div></section>
 
   <section class="wrap py-20">
-    <p class="eyebrow">Run your committee your way</p>
+    <p class="eyebrow mark-stroke">Run your committee your way</p>
     <h2 class="h2 mt-2 max-w-2xl">Configured to your rules, not the other way round.</h2>
     <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {[['Catalogs','Submission types, decision outcomes and review opinions that match your SOPs.'],['Fields & checklists','Choose required fields and the documents each submission type needs.'],['Fees (optional)','A fee schedule by category and submission type, invoices, waivers and receipts, in your local currency.'],['Letterhead & references','Your committee name, letterhead and reference prefixes on every document.']].map(([t,d]) => <div class="card"><h3 class="font-semibold text-navy text-lg">{t}</h3><p class="mt-2 text-sm">{d}</p></div>)}

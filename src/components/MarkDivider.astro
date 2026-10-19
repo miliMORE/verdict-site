@@ -1,0 +1,15 @@
+---
+// Section seam: two lines stretch from centre, then the slash crosses them.
+const { variant = 'light' } = Astro.props; // light | navy-to-white | white-to-navy
+---
+<div class={`mark-divider md-${variant}`} aria-hidden="true">
+  <svg viewBox="0 0 1200 40" preserveAspectRatio="none" class="h-10 w-full">
+    <rect class="md-line" x="0" y="15" width="1200" height="2" fill="#0082ba" />
+    <rect class="md-line" x="0" y="23" width="1200" height="2" fill="#0082ba" style="--i:1" />
+  </svg>
+  <svg viewBox="0 0 40 40" class="md-slash"><path d="M27 6 13 34" stroke="#84bd00" stroke-width="3" stroke-linecap="round" fill="none" pathLength="1" /></svg>
+</div>
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.6 });
+  document.querySelectorAll('.mark-divider').forEach(d => io.observe(d));
+</script>

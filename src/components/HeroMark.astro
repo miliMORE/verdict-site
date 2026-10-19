@@ -1,0 +1,17 @@
+---
+// Large self-drawing mark for the home hero. Pure CSS, plays once per session.
+import word from '../data/wordmark.txt?raw';
+const { class: cls = '', small = false } = Astro.props;
+---
+{!small && <script is:inline>try{sessionStorage.getItem('vm-hero')?document.documentElement.classList.add('hero-seen'):sessionStorage.setItem('vm-hero','1')}catch(e){}</script>}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 11 350 362" class={`${small ? 'page-mark' : 'hero-mark'} ${cls}`} aria-hidden="true" focusable="false">
+  <rect class="hm-fill" x="46" y="39" width="293" height="304" rx="40" fill="#0b1a33" />
+  <rect class="hm-badge" x="35" y="28" width="315" height="326" rx="50" fill="none" stroke="#ffffff" stroke-width="12" pathLength="1" />
+  <g fill="#0082ba">
+    <rect class="hm-line" style="--i:0" x="86" y="90" width="213" height="26" />
+    <rect class="hm-line" style="--i:1" x="86" y="140" width="213" height="26" />
+    <rect class="hm-line" style="--i:2" x="86" y="191" width="213" height="26" />
+  </g>
+  <path class="hm-word" d={word.trim()} fill="#ffffff" />
+  <path class="hm-slash" d="M265.5 76.5 108 240.5" fill="none" stroke="#84bd00" stroke-width="25" stroke-linecap="round" pathLength="1" />
+</svg>

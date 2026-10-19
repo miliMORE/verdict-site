@@ -1,7 +1,11 @@
 ---
+import HeroMark from './HeroMark.astro';
+import MarkPattern from './MarkPattern.astro';
+import CursorGlow from './CursorGlow.astro';
 const { eyebrow, title, sub } = Astro.props;
 ---
-<section class="bg-navy text-white"><div class="wrap py-16 sm:py-20">
+<section class="bg-navy text-white overflow-hidden" data-glow><MarkPattern /><CursorGlow /><div class="wrap py-16 sm:py-20">
+  <HeroMark small class="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 w-28 h-auto opacity-80" />
   {eyebrow && <p class="text-sm font-semibold uppercase tracking-wider text-accent mb-3">{eyebrow}</p>}
   <h1 class="h1 max-w-3xl">{title}</h1>
   {sub && <p class="mt-5 max-w-2xl text-lg text-slate-300">{sub}</p>}
