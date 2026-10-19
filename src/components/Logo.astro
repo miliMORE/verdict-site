@@ -9,7 +9,7 @@ interface Props { variant?: 'dark' | 'light' }
 const { variant = 'dark' } = Astro.props;
 ---
 {variant === 'dark' ? (
-  <a href="/" class="logo inline-flex items-center" aria-label="VERDICT home">
+  <a href="/" class="logo inline-flex items-center" aria-label="VERDICT home" transition:name="logo" transition:persist="header-logo">
     <script is:inline>try{sessionStorage.getItem('vm-head')?document.documentElement.classList.add('head-seen'):sessionStorage.setItem('vm-head','1')}catch(e){}</script>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="18 11 350 362" class="head-mark logo-tile h-12 w-auto drop-shadow-[0_4px_10px_rgba(3,12,29,.25)]" role="img" aria-label="VERDICT">
       <rect class="hm-fill" x="35" y="28" width="315" height="326" rx="50" fill="#0b1a33" />

@@ -29,7 +29,7 @@ const roles = [
     <div class="wrap grid lg:grid-cols-2 gap-12 items-center py-12 sm:py-16">
       <div>
         <p class="text-sm font-semibold uppercase tracking-wider text-accent mb-4">Research ethics management software</p>
-        <h1 class="h1">Ethics review, from submission to signed letter.</h1>
+        <h1 class="h1" transition:name="hero-title">Ethics review, from submission to signed letter.</h1>
         <p class="mt-6 text-lg text-slate-300 max-w-xl">VERDICT gives ethics committees, RECs and IRBs one place for applications, reviewer assignment, meetings, decisions and verifiable letters. Built in Kenya, for committees in East Africa and beyond.</p>
         <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Book a demo</a><a href="/how-it-works" class="btn-ghost">See how it works</a></div>
         <p class="mt-6 text-sm text-slate-400">Already in use by VIBRI ESRC.</p>
@@ -71,9 +71,12 @@ const roles = [
     </div>
   </section>
   <script>
+    import { onPage } from '../scripts/lifecycle';
+    onPage(() => {
     const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role=tab]')];
     const select = (t: HTMLButtonElement) => { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on; }); };
     tabs.forEach((t, i) => { t.addEventListener('click', () => select(t)); t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); } }); });
+    });
   </script>
 
   {FLAGS.showTestimonial && (

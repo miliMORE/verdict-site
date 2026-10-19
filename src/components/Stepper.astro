@@ -41,6 +41,8 @@ import { slashPath } from '../data/mark';
   </ol>
 </div>
 <script>
+  import { onPage } from '../scripts/lifecycle';
+  onPage(signal => {
   const root = document.querySelector<HTMLElement>('.stepper');
   if (root) {
     const items = [...root.querySelectorAll<HTMLLIElement>('ol > li')];
@@ -53,8 +55,9 @@ import { slashPath } from '../data/mark';
     };
     let lock = 0, raf = 0;
     const pick = () => { raf = 0; if (Date.now() < lock) return; const line = innerHeight * 0.4; let idx = 0; items.forEach((li, i) => { if (li.getBoundingClientRect().top <= line) idx = i; }); set(idx); };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(pick); }, { passive: true });
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(pick); }, { passive: true, signal });
     nodes.forEach((n, i) => n.addEventListener('click', () => { lock = Date.now() + 1200; items[i].scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' }); set(i); }));
     set(0);
   }
+  });
 </script>

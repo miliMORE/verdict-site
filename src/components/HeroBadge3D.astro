@@ -24,6 +24,8 @@ const { class: cls = '' } = Astro.props;
   </div>
 </div>
 <script>
+  import { onPage } from '../scripts/lifecycle';
+  onPage(signal => {
   const el = document.querySelector<HTMLElement>('.hb3d');
   const ok = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
   const sec = el?.closest('section');
@@ -35,7 +37,8 @@ const { class: cls = '' } = Astro.props;
       ry = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 500)) * 12;
       rx = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 400)) * -10;
       if (!raf) raf = requestAnimationFrame(() => { raf = 0; el.style.setProperty('--rx', rx + 'deg'); el.style.setProperty('--ry', ry + 'deg'); el.classList.add('tracking'); });
-    }, { passive: true });
-    sec.addEventListener('pointerleave', () => { el.classList.remove('tracking'); el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+    }, { passive: true, signal });
+    sec.addEventListener('pointerleave', () => { el.classList.remove('tracking'); el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); }, { signal });
   }
+  });
 </script>

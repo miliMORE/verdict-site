@@ -32,6 +32,7 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('VERDICT demo 
   </section>
   {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
   <script define:vars={{ mailto, email: SITE.email }}>
+    if (window.turnstile) document.querySelectorAll('.cf-turnstile').forEach(el => { if (!el.childElementCount) window.turnstile.render(el); });
     const form = document.getElementById('contact-form');
     const status = document.getElementById('form-status');
     form.addEventListener('submit', async (e) => {

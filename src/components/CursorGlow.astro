@@ -1,5 +1,7 @@
 <div class="cursor-glow" aria-hidden="true"></div>
 <script>
+  import { onPage } from '../scripts/lifecycle';
+  onPage(signal => {
   const ok = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
   const secs = [...document.querySelectorAll<HTMLElement>('[data-glow]')];
   secs.forEach(s => {
@@ -8,10 +10,12 @@
       if (!ok.matches) return;
       const r = s.getBoundingClientRect(); x = e.clientX - r.left; y = e.clientY - r.top;
       if (!raf) raf = requestAnimationFrame(() => { raf = 0; s.style.setProperty('--mx', x + 'px'); s.style.setProperty('--my', y + 'px'); s.classList.add('glow-on'); });
-    }, { passive: true });
-    s.addEventListener('pointerleave', () => s.classList.remove('glow-on'));
+    }, { passive: true, signal });
+    s.addEventListener('pointerleave', () => s.classList.remove('glow-on'), { signal });
   });
   // Pause pattern drift off-screen.
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('mp-paused', !e.isIntersecting)));
   document.querySelectorAll('.mark-pattern').forEach(p => io.observe(p));
+  signal.addEventListener('abort', () => io.disconnect());
+});
 </script>

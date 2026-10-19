@@ -141,3 +141,18 @@ html.head-seen .logo:hover .head-mark .hm-slash { animation: hm-draw var(--dur-b
   .tm-line, .tm-slash { transform: none; transition: none; }
   .tile-mark { transition: none; }
 }
+
+/* ---------- PR4: view transitions ---------- */
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
+::view-transition-old(root) { animation: 160ms ease-in both vt-out; }
+::view-transition-new(root) { animation: 320ms var(--ease-verdict) 60ms both vt-in; }
+/* One slash wipe across the viewport per navigation, at the official angle (transform only). */
+.vt-slash { position: fixed; z-index: 60; left: 50%; top: 50%; width: 6px; height: 160vmax; margin: -80vmax 0 0 -3px; border-radius: 3px; pointer-events: none;
+  background: linear-gradient(#84bd00, rgba(132,189,0,.0)); opacity: 0; transform: translateX(-75vw) rotate(calc(90deg - var(--slash-angle))); view-transition-name: vt-slash; }
+html.vt-run .vt-slash { animation: vt-slash 520ms var(--ease-verdict) both; }
+@keyframes vt-slash { 0% { opacity: .0; transform: translateX(-75vw) rotate(calc(90deg - var(--slash-angle))); } 15% { opacity: .55; } 85% { opacity: .55; } 100% { opacity: 0; transform: translateX(75vw) rotate(calc(90deg - var(--slash-angle))); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .vt-slash { display: none; }
+}

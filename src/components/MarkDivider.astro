@@ -12,6 +12,10 @@ const { variant = 'light' } = Astro.props; // light | navy-to-white | white-to-n
   <svg viewBox="0 0 40 40" class="md-slash"><path d={slashPath(20, 20, 28)} stroke="#0082ba" stroke-opacity=".75" stroke-width="3" stroke-linecap="round" fill="none" pathLength="1" /></svg>
 </div>
 <script>
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.6 });
-  document.querySelectorAll('.mark-divider').forEach(d => io.observe(d));
+  import { onPage } from '../scripts/lifecycle';
+  onPage(signal => {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.6 });
+    document.querySelectorAll('.mark-divider').forEach(d => io.observe(d));
+    signal.addEventListener('abort', () => io.disconnect());
+  });
 </script>
