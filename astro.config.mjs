@@ -12,5 +12,9 @@ export default defineConfig({
   // adapter serves prerendered files before middleware otherwise.
   output: 'server',
   adapter: node({ mode: 'standalone' }),
-  integrations: [tailwind(), sitemap({ filter: (p) => !/\/(customers|api|404)(\/|$)/.test(new URL(p).pathname) })],
+  integrations: [tailwind(), sitemap({
+    filter: (p) => !/\/(customers|api|404)(\/|$)/.test(new URL(p).pathname),
+    // Match canonical URLs (no trailing slash except the root).
+    serialize: (i) => ({ ...i, url: i.url.replace(/(.)\/$/, '$1') }),
+  })],
 });
