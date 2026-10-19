@@ -1,0 +1,10 @@
+---
+import Mark from './Mark.astro';
+interface Props { variant?: 'dark' | 'light' }
+const { variant = 'dark' } = Astro.props;
+---
+<a href="/" class="logo group inline-flex items-center" aria-label="VERDICT home">
+  <span class:list={['logo-tile grid h-11 w-11 place-items-center rounded-xl', variant === 'dark' ? 'bg-brand-light/70 shadow-[0_0_0_1px_rgba(0,130,186,.12),0_6px_18px_-8px_rgba(0,130,186,.45)]' : 'bg-white/5']}>
+    <Mark color={variant === 'dark' ? '#00265c' : '#ffffff'} class="h-10 w-auto" title="VERDICT" />
+  </span>
+</a>

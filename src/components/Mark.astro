@@ -1,0 +1,18 @@
+---
+// Inline VERDICT mark (traced from public/verdict-logo.png, 2026-10-19).
+// Parts carry data-part (badge, line-top, line-mid, line-bottom, slash, wordmark) for animation.
+// IDs are not used inline so the mark can appear several times on one page.
+import word from '../data/wordmark.txt?raw';
+interface Props { color?: string; class?: string; title?: string; decorative?: boolean }
+const { color = '#00265c', class: cls = '', title = 'VERDICT', decorative = false } = Astro.props;
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 11 350 362" class={`mark ${cls}`} {...decorative ? { 'aria-hidden': 'true', focusable: 'false' } : { role: 'img', 'aria-label': title }}>
+  <rect data-part="badge" x="35" y="28" width="315" height="326" rx="50" fill="none" stroke={color} stroke-width="22" />
+  <g fill={color}>
+    <rect data-part="line-top" x="86" y="90" width="213" height="26" />
+    <rect data-part="line-mid" x="86" y="140" width="213" height="26" />
+    <rect data-part="line-bottom" x="86" y="191" width="213" height="26" />
+    <path data-part="wordmark" d={word.trim()} />
+  </g>
+  <path data-part="slash" d="M265.5 76.5 108 240.5" fill="none" stroke={color} stroke-width="25" stroke-linecap="round" pathLength="1" />
+</svg>

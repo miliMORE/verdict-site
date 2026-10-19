@@ -1,0 +1,18 @@
+/* Motion tokens ("The Mark": calm lines, one decisive slash). */
+:root {
+  --ease-verdict: cubic-bezier(.22, 1, .36, 1);
+  --dur-fast: 180ms;
+  --dur-base: 450ms;
+  --dur-slow: 900ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+  *, *::before, *::after { animation-duration: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0ms !important; scroll-behavior: auto !important; }
+}
+
+/* Header logo: the slash re-strokes on hover/focus (CSS only). */
+.logo .mark [data-part="slash"] { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.logo:hover .mark [data-part="slash"], .logo:focus-visible .mark [data-part="slash"] { animation: slash-strike var(--dur-base) var(--ease-verdict) both; }
+.logo .logo-tile { transition: transform var(--dur-fast) var(--ease-verdict); }
+.logo:hover .logo-tile { transform: translateY(-1px); }
+@keyframes slash-strike { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
