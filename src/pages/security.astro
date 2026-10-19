@@ -1,4 +1,5 @@
 ---
+import TileMark from '../components/TileMark.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 const items = [
@@ -13,7 +14,7 @@ const items = [
 <Base title="Security & data protection" description="How VERDICT protects committee data: a separate deployment and database per committee, role-based access, audit log, verifiable documents and HTTPS.">
   <PageHero eyebrow="Security & data protection" title="Plain facts about how we protect your data." sub="We only describe what is true today. If you need more detail for a vendor review, ask us." />
   <section class="wrap py-16 grid md:grid-cols-2 gap-6">
-    {items.map(([t, d]) => <div class="card"><h2 class="text-lg font-semibold text-navy"><span class="text-accent-dark mr-2">✓</span>{t}</h2><p class="mt-2">{d}</p></div>)}
+    {items.map(([t, d]) => <div class="card tile" tabindex="0"><TileMark /><h2 class="text-lg font-semibold text-navy"><span class="text-accent-dark mr-2">✓</span>{t}</h2><p class="mt-2">{d}</p></div>)}
     <!-- TODO [verify]: mention encryption at rest only after confirming Railway's current statement. -->
     <!-- TODO [verify]: describe backups only once Railway backups + off-platform pg_dump are set up and a restore has been tested. -->
     <!-- TODO [only once drafted]: controller/processor roles, DPA and sub-processor list (Railway, email provider) available on request. -->

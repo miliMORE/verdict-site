@@ -1,4 +1,5 @@
 ---
+import TileMark from '../components/TileMark.astro';
 import Base from '../layouts/Base.astro';
 import Mock from '../components/Mock.astro';
 import Cta from '../components/Cta.astro';
@@ -44,7 +45,7 @@ const roles = [
   <section class="wrap py-20">
     <p class="eyebrow mark-stroke">Three connected experiences</p>
     <h2 class="h2 mt-2 max-w-2xl">Everyone in the review works from the same record.</h2>
-    <div class="mt-10 grid md:grid-cols-3 gap-6">{exps.map((e, i) => <div class="card mark-corner"><div class="h-10 w-10 rounded-lg bg-brand-light text-brand font-bold grid place-items-center mb-4">{i + 1}</div><h3 class="text-xl font-semibold text-navy">{e.t}</h3><p class="mt-2">{e.d}</p></div>)}</div>
+    <div class="mt-10 grid md:grid-cols-3 gap-6">{exps.map((e, i) => <div class="card tile" tabindex="0"><TileMark /><div class="tile-chip h-10 w-10 rounded-lg bg-brand-light text-brand-dark font-bold grid place-items-center mb-4"><span>{i + 1}</span><span class="chip-on" aria-hidden="true">{i + 1}</span></div><h3 class="text-xl font-semibold text-navy">{e.t}</h3><p class="mt-2">{e.d}</p></div>)}</div>
   </section>
 
   <section class="bg-slate-50"><div class="wrap py-20">
@@ -92,7 +93,7 @@ const roles = [
     <p class="eyebrow mark-stroke">Run your committee your way</p>
     <h2 class="h2 mt-2 max-w-2xl">Configured to your rules, not the other way round.</h2>
     <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      {[['Catalogs','Submission types, decision outcomes and review opinions that match your SOPs.'],['Fields & checklists','Choose required fields and the documents each submission type needs.'],['Fees (optional)','A fee schedule by category and submission type, invoices, waivers and receipts, in your local currency.'],['Letterhead & references','Your committee name, letterhead and reference prefixes on every document.']].map(([t,d]) => <div class="card"><h3 class="font-semibold text-navy text-lg">{t}</h3><p class="mt-2 text-sm">{d}</p></div>)}
+      {[['Catalogs','Submission types, decision outcomes and review opinions that match your SOPs.'],['Fields & checklists','Choose required fields and the documents each submission type needs.'],['Fees (optional)','A fee schedule by category and submission type, invoices, waivers and receipts, in your local currency.'],['Letterhead & references','Your committee name, letterhead and reference prefixes on every document.']].map(([t,d]) => <div class="card tile" tabindex="0"><TileMark /><h3 class="font-semibold text-navy text-lg">{t}</h3><p class="mt-2 text-sm">{d}</p></div>)}
     </div>
   </section>
   <Cta />

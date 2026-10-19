@@ -1,11 +1,12 @@
 ---
+import TileMark from '../components/TileMark.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 ---
 <Base title="Pricing" description="VERDICT pricing depends on your committee's size and the options you need. Contact us for a quote.">
   <PageHero eyebrow="Pricing" title="Pricing that fits your committee." sub="Pricing depends on committee size and the options you need. Talk to us and we will put together a quote." />
   <section class="wrap py-16 grid lg:grid-cols-2 gap-10 items-start">
-    <div class="card">
+    <div class="card tile" tabindex="0"><TileMark />
       <h2 class="text-xl font-semibold text-navy">Every committee gets</h2>
       <ul class="mt-4 space-y-3">{['Its own deployment, database and subdomain','All core modules: applications, review, meetings, decisions & letters, communications, reports & audit','Configuration of your forms, catalogs, letterhead and references','Onboarding and training for your team','Optional billing module for committees that charge fees, with invoicing in your local currency'].map(x => <li class="check">{x}</li>)}</ul>
     </div>

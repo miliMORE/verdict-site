@@ -1,4 +1,5 @@
 ---
+import TileMark from '../components/TileMark.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Cta from '../components/Cta.astro';
@@ -11,8 +12,8 @@ import Stepper from '../components/Stepper.astro';
   <section class="bg-slate-50 border-y border-slate-200"><div class="wrap py-14">
     <p class="eyebrow mark-stroke">Who does what</p>
     <div class="mt-6 grid md:grid-cols-2 gap-6">
-      <div class="card"><h2 class="text-xl font-semibold text-navy">We handle</h2><ul class="mt-3 space-y-2"><li class="check">Your isolated deployment, database and address</li><li class="check">Configuration of letterhead, forms, checklists and fees</li><li class="check">User import, role-based training and onboarding documents</li><li class="check">Support and configuration changes after launch</li></ul></div>
-      <div class="card"><h2 class="text-xl font-semibold text-navy">You provide</h2><ul class="mt-3 space-y-2"><li class="check">Your committee's name for the address</li><li class="check">Your current forms and rules</li><li class="check">The list of users and their roles</li><li class="check">Time for training, and the announcement to applicants</li></ul></div>
+      <div class="card tile" tabindex="0"><TileMark /><h2 class="text-xl font-semibold text-navy">We handle</h2><ul class="mt-3 space-y-2"><li class="check">Your isolated deployment, database and address</li><li class="check">Configuration of letterhead, forms, checklists and fees</li><li class="check">User import, role-based training and onboarding documents</li><li class="check">Support and configuration changes after launch</li></ul></div>
+      <div class="card tile" tabindex="0"><TileMark /><h2 class="text-xl font-semibold text-navy">You provide</h2><ul class="mt-3 space-y-2"><li class="check">Your committee's name for the address</li><li class="check">Your current forms and rules</li><li class="check">The list of users and their roles</li><li class="check">Time for training, and the announcement to applicants</li></ul></div>
     </div>
   </div></section>
 
