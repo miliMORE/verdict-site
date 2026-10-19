@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import { SITE } from '../config';
 const siteKey = process.env.TURNSTILE_SITE_KEY || '';
 const topic = Astro.url.searchParams.get('topic') || '';
-const presets: Record<string, string> = { security: 'Please send me your security pack.', pricing: 'I would like a quote for our committee.' };
+const presets: Record<string, string> = { security: 'Please send me your security pack.', pricing: 'I would like a quote for our committee.', committee: 'We would like to run our committee on VERDICT.' };
 const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('VERDICT demo request')}`;
 ---
 <Base title="Contact & book a demo" description="Book a VERDICT demo or ask a question. We reply to every enquiry.">

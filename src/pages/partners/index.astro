@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PartnerCard from '../../components/PartnerCard.astro';
+import Cta from '../../components/Cta.astro';
+import LogoWall from '../../components/LogoWall.astro';
+import { listed, TYPE_LABEL } from '../../data/partners';
+const ps = listed();
+const countries = [...new Set(ps.map(p => p.country))];
+const types = [...new Set(ps.map(p => p.type).filter(Boolean))] as (keyof typeof TYPE_LABEL)[];
+const showFilters = countries.length + types.length > 2;
+---
+<Base title="Committees using VERDICT" description="Research ethics committees running their review on VERDICT.">
+  <PageHero eyebrow="Committees" title="Committees using VERDICT." sub="VERDICT started with one research ethics committee and is built for committees anywhere." />
+  <section class="wrap py-16">
+    {ps.length > 3 && <div class="mb-10"><LogoWall /></div>}
+    {showFilters && (
+      <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter committees">
+        <button type="button" class="tab rounded-full px-4 py-2 text-sm font-semibold border border-slate-300" data-filter="all" aria-pressed="true">All</button>
+        {countries.map(c => <button type="button" class="tab rounded-full px-4 py-2 text-sm font-semibold border border-slate-300" data-filter={`c:${c}`} aria-pressed="false">{c}</button>)}
+        {types.map(t => <button type="button" class="tab rounded-full px-4 py-2 text-sm font-semibold border border-slate-300" data-filter={`t:${t}`} aria-pressed="false">{TYPE_LABEL[t]}</button>)}
+      </div>
+    )}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="partner-grid">
+      {ps.map(p => <div data-c={p.country} data-t={p.type ?? ''}><PartnerCard p={p} /></div>)}
+    </div>
+    <div class="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:flex sm:items-center sm:justify-between gap-6">
+      <div><h2 class="text-xl font-semibold text-navy">Run your committee on VERDICT</h2><p class="mt-1">We set up your own deployment and train your team. Tell us about your committee.</p></div>
+      <a href="/contact?topic=committee" class="btn-primary mt-4 sm:mt-0 shrink-0">Talk to us</a>
+    </div>
+  </section>
+  <Cta />
+  <script>
+    import { onPage } from '../../scripts/lifecycle';
+    onPage(() => {
+      const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+      const items = [...document.querySelectorAll<HTMLElement>('#partner-grid > div')];
+      btns.forEach(b => b.addEventListener('click', () => {
+        const f = b.dataset.filter!; btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        items.forEach(it => { it.hidden = f !== 'all' && !(f === `c:${it.dataset.c}` || f === `t:${it.dataset.t}`); });
+      }));
+    });
+  </script>
+</Base>

@@ -1,0 +1,19 @@
+---
+import { listed } from '../data/partners';
+const ps = listed();
+const heading = ps.length >= 6 ? `Trusted by ${ps.length} committees` : 'Committees using VERDICT';
+const { dark = false } = Astro.props;
+---
+{ps.length > 0 && (
+  <div class="logo-wall">
+    <p class:list={['text-xs font-semibold uppercase tracking-wider', dark ? 'text-slate-400' : 'text-slate-500']}>{heading}</p>
+    <ul class="mt-4 flex flex-wrap items-center gap-6">
+      {ps.map(p => (
+        <li>{p.approved.logo && p.logo
+          ? <span class="lw-logo inline-flex items-center rounded-xl bg-white px-4 py-2.5"><img src={p.logo} alt={p.logoAlt ?? p.name} width="160" height="56" loading="lazy" decoding="async" class="h-9 w-auto" /></span>
+          : <span class="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-navy">{p.name}</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

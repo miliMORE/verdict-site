@@ -1,0 +1,18 @@
+---
+// Case studies. Routed only for partners with approved.caseStudy (which also requires confirmed type + since).
+// VIBRI ESRC's draft lives in src/data/case-studies/_vibri-esrc.md (unpublished placeholders).
+export const prerender = true;
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
+import { visible, TYPE_LABEL, type Partner } from '../../data/partners';
+export function getStaticPaths() { return visible('caseStudy').map(p => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props as { p: Partner };
+---
+<Base title={`${p.name}: case study`} description={`How ${p.name} runs ethics review on VERDICT.`}>
+  <PageHero eyebrow="Case study" title={p.name} sub={[p.country, p.type && TYPE_LABEL[p.type], p.since && `Since ${p.since.slice(0, 4)}`].filter(Boolean).join(' · ')} />
+  <section class="wrap py-16 max-w-3xl">
+    {p.approved.quote && p.quote && <blockquote class="border-l-4 border-accent pl-5 text-xl text-navy">“{p.quote.text}”</blockquote>}
+  </section>
+  <Cta />
+</Base>

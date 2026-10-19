@@ -1,0 +1,18 @@
+---
+import type { Partner } from '../data/partners';
+import { TYPE_LABEL } from '../data/partners';
+import TileMark from './TileMark.astro';
+interface Props { p: Partner }
+const { p } = Astro.props;
+const meta = [p.country, p.type && TYPE_LABEL[p.type], p.since && `Since ${p.since.slice(0, 4)}`].filter(Boolean);
+---
+<article class="card tile flex flex-col" tabindex="0">
+  <TileMark />
+  <div class="h-14 flex items-center">
+    {p.approved.logo && p.logo ? <img src={p.logo} alt={p.logoAlt ?? p.name} width="160" height="56" loading="lazy" decoding="async" class="h-12 w-auto" /> : <span class="text-xl font-bold text-navy">{p.name}</span>}
+  </div>
+  <h3 class="mt-4 text-lg font-semibold text-navy">{p.name}</h3>
+  <p class="mt-1 text-sm text-slate-500">{meta.join(' · ')}</p>
+  {p.approved.quote && p.quote && <blockquote class="mt-4 border-l-4 border-accent pl-4 text-slate-700">“{p.quote.text}”{p.quote.by && <span class="block mt-2 text-sm font-semibold text-navy">{p.quote.by}{p.quote.role && `, ${p.quote.role}`}</span>}</blockquote>}
+  {p.approved.caseStudy && <a href={`/partners/${p.slug}`} class="mt-auto pt-5 font-semibold text-brand-dark hover:underline">Read the story →</a>}
+</article>
