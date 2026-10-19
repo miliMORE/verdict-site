@@ -1,9 +1,10 @@
 ---
+import { slashPath } from '../data/mark';
 // Tiled VERDICT marks (bare mark: 3 lines + slash, one tone; geometry from public/verdict-mark.svg) at low opacity on navy, slowly drifting. A brighter copy is revealed near the cursor.
 const id = 'mp' + Math.random().toString(36).slice(2, 7);
 ---
 <div class="mark-pattern" aria-hidden="true">
   {['base', 'bright'].map(layer => (
-    <svg class={`mp-${layer}`} width="100%" height="100%"><defs><pattern id={`${id}-${layer}`} width="56" height="56" patternUnits="userSpaceOnUse"><g transform="translate(17 19) scale(.1)" fill="#fff"><rect x="0" y="14" width="213" height="26" /><rect x="0" y="64" width="213" height="26" /><rect x="0" y="115" width="213" height="26" /><path d="M179.5 0.5 22 164.5" stroke="#fff" stroke-opacity=".7" stroke-width="25" stroke-linecap="round" fill="none" /></g></pattern></defs><rect width="100%" height="100%" fill={`url(#${id}-${layer})`} /></svg>
+    <svg class={`mp-${layer}`} width="100%" height="100%"><defs><pattern id={`${id}-${layer}`} width="56" height="56" patternUnits="userSpaceOnUse"><g transform="translate(17 19) scale(.1)" fill="#fff"><rect x="0" y="14" width="213" height="26" /><rect x="0" y="64" width="213" height="26" /><rect x="0" y="115" width="213" height="26" /><path d={slashPath(100.75, 82.5, 164.78)} stroke="#fff" stroke-opacity=".7" stroke-width="25" stroke-linecap="round" fill="none" /></g></pattern></defs><rect width="100%" height="100%" fill={`url(#${id}-${layer})`} /></svg>
   ))}
 </div>

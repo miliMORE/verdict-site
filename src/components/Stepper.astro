@@ -3,6 +3,7 @@
 // tracks the step in view (rAF-throttled scroll), fills the rail and ticks completed nodes with the slash.
 import StepIcon from './icons/StepIcon.astro';
 import { STEPS } from '../data/onboarding';
+import { slashPath } from '../data/mark';
 ---
 <div class="stepper lg:grid lg:grid-cols-[17rem_1fr] lg:gap-14">
   <nav class="hidden lg:block" aria-label="Onboarding steps">
@@ -12,7 +13,7 @@ import { STEPS } from '../data/onboarding';
         <ul class="relative space-y-3">
           {STEPS.map((s, i) => (
             <li><button type="button" class="node group" data-target={`step-${s.id}`} aria-controls={`step-${s.id}`}>
-              <span class="node-dot" aria-hidden="true"><span class="node-num">{i + 1}</span><svg viewBox="0 0 20 20" class="node-tick"><path d="M14 4 6 16" pathLength="1" /></svg></span>
+              <span class="node-dot" aria-hidden="true"><span class="node-num">{i + 1}</span><svg viewBox="0 0 20 20" class="node-tick"><path d={slashPath(10, 10, 12)} pathLength="1" /></svg></span>
               <span class="node-label">{s.title}</span>
             </button></li>
           ))}

@@ -1,10 +1,30 @@
 ---
+// Header: full official logo (navy tile, light border, 3 blue lines, green slash, white wordmark),
+// traced geometry from public/verdict-mark.svg, colours from Collo's reference image (2026-10-19).
+// Plays the complete draw once per session; static under reduced motion. Footer (light) keeps the mono mark.
 import Mark from './Mark.astro';
+import word from '../data/wordmark.txt?raw';
+import { SLASH_D } from '../data/mark';
 interface Props { variant?: 'dark' | 'light' }
 const { variant = 'dark' } = Astro.props;
 ---
-<a href="/" class="logo group inline-flex items-center" aria-label="VERDICT home">
-  <span class:list={['logo-tile grid h-11 w-11 place-items-center rounded-xl', variant === 'dark' ? 'bg-brand-light/70 shadow-[0_0_0_1px_rgba(0,130,186,.12),0_6px_18px_-8px_rgba(0,130,186,.45)]' : 'bg-white/5']}>
-    <Mark color={variant === 'dark' ? '#00265c' : '#ffffff'} class="h-10 w-auto" title="VERDICT" />
-  </span>
-</a>
+{variant === 'dark' ? (
+  <a href="/" class="logo inline-flex items-center" aria-label="VERDICT home">
+    <script is:inline>try{sessionStorage.getItem('vm-head')?document.documentElement.classList.add('head-seen'):sessionStorage.setItem('vm-head','1')}catch(e){}</script>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="18 11 350 362" class="head-mark logo-tile h-12 w-auto drop-shadow-[0_4px_10px_rgba(3,12,29,.25)]" role="img" aria-label="VERDICT">
+      <rect class="hm-fill" x="35" y="28" width="315" height="326" rx="50" fill="#0b1a33" />
+      <rect class="hm-badge" x="35" y="28" width="315" height="326" rx="50" fill="none" stroke="#d3dde3" stroke-width="22" pathLength="1" />
+      <g fill="#0082ba">
+        <rect class="hm-line" style="--i:0" x="86" y="90" width="213" height="26" />
+        <rect class="hm-line" style="--i:1" x="86" y="140" width="213" height="26" />
+        <rect class="hm-line" style="--i:2" x="86" y="191" width="213" height="26" />
+      </g>
+      <path class="hm-word" d={word.trim()} fill="#ffffff" />
+      <path class="hm-slash" d={SLASH_D} fill="none" stroke="#84bd00" stroke-width="25" stroke-linecap="round" pathLength="1" />
+    </svg>
+  </a>
+) : (
+  <a href="/" class="logo inline-flex items-center" aria-label="VERDICT home">
+    <span class="logo-tile grid h-11 w-11 place-items-center rounded-xl bg-white/5"><Mark color="#ffffff" class="h-10 w-auto" title="VERDICT" /></span>
+  </a>
+)}

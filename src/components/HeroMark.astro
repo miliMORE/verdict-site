@@ -1,4 +1,5 @@
 ---
+import { SLASH_D } from '../data/mark';
 // Large self-drawing mark for the home hero. Pure CSS, plays once per session.
 import word from '../data/wordmark.txt?raw';
 const { class: cls = '', small = false } = Astro.props;
@@ -13,5 +14,5 @@ const { class: cls = '', small = false } = Astro.props;
     <rect class="hm-line" style="--i:2" x="86" y="191" width="213" height="26" />
   </g>
   <path class="hm-word" d={word.trim()} fill="#ffffff" />
-  <path class="hm-slash" d="M265.5 76.5 108 240.5" fill="none" stroke="#84bd00" stroke-width="25" stroke-linecap="round" pathLength="1" />
+  <path class="hm-slash" d={SLASH_D} fill="none" stroke="#84bd00" stroke-width="25" stroke-linecap="round" pathLength="1" />
 </svg>
