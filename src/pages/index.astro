@@ -8,7 +8,8 @@ import MarkPattern from '../components/MarkPattern.astro';
 import CursorGlow from '../components/CursorGlow.astro';
 import MarkDivider from '../components/MarkDivider.astro';
 import { FLAGS, TESTIMONIAL } from '../config';
-const chips = ['Configurable workflows','Verifiable letters','Full audit trail','Separate database per committee'];
+// F2/F3, F11, F6, F21 (feature map: plans/2026-10-20-verdict-site-content-upgrade.md, verified on VERDICT 0b496f6)
+const chips = ['Configurable workflows','Verifiable letters','Blind reviewer opinions','Separate database per committee'];
 const exps = [
   { t: 'Applicants', d: 'Register as an institution or individual, submit studies and amendments, upload documents against a clear checklist, and follow every step without chasing the secretariat.' },
   { t: 'Reviewers', d: 'Accept or decline invitations, see only the studies assigned to you, and record your opinion in a structured form. Opinions stay blind until submitted.' },
@@ -16,23 +17,23 @@ const exps = [
 ];
 const steps = ['Submit','Screen','Assign','Review','Meet','Decide','Letter','Monitor & amend'];
 const roles = [
-  { id: 'chair', t: 'Chair', b: ['See every study and its status at a glance','Record decisions with your committee\'s own outcomes','Sign off versioned approval letters'] },
+  { id: 'chair', t: 'Chair', b: ['See every study and its status at a glance','Record decisions with your committee\'s own outcomes','Issue versioned approval letters and attach the signed copy'] },
   { id: 'sec', t: 'Secretariat', b: ['Completeness checklists before review starts','Assign reviewers and see who has responded','Schedule meetings and send formal query letters'] },
   { id: 'rev', t: 'Reviewer', b: ['Accept or decline invitations in one click','A focused review form with configurable opinions','Your opinion stays blind to others until submitted'] },
   { id: 'app', t: 'Applicant', b: ['Clear required fields and document checklists','Study messages instead of scattered email','Track every submission from receipt to letter'] },
   { id: 'it', t: 'IT & Data protection', b: ['One isolated deployment and database per committee','Role-based access and an audit log','Sign-in attempt limits, password history and reset'] },
 ];
 ---
-<Base title="Home">
+<Base title="Home" description="Ethics review software for RECs and IRBs: submissions, blind review, meetings, decisions and verifiable letters, each committee on its own database.">
   <section class="bg-navy text-white overflow-hidden" data-glow>
     <MarkPattern /><CursorGlow />
     <div class="wrap grid lg:grid-cols-2 gap-12 items-center py-12 sm:py-16">
       <div>
         <p class="text-sm font-semibold uppercase tracking-wider text-accent mb-4">Research ethics management software</p>
         <h1 class="h1" transition:name="hero-title">Ethics review, from submission to signed letter.</h1>
-        <p class="mt-6 text-lg text-slate-300 max-w-xl">VERDICT gives ethics committees, RECs and IRBs one place for applications, reviewer assignment, meetings, decisions and verifiable letters. Built in Kenya, for committees in East Africa and beyond.</p>
+        <p class="mt-6 text-lg text-slate-300 max-w-xl">VERDICT gives research ethics committees, RECs and IRBs one shared record for applications, reviewer assignment, meetings, decisions and verifiable letters. It's configured to your SOPs, runs on its own database for each committee, and is used from any browser.</p>
         <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Book a demo</a><a href="/how-it-works" class="btn-ghost">See how it works</a></div>
-        <p class="mt-6 text-sm text-slate-400">Already in use by VIBRI ESRC.</p>
+        <p class="mt-6 text-sm text-slate-400">Live with VIBRI ESRC, our first committee.</p>
       </div>
       <Mock label="Study timeline"><HeroBadge3D slot="badge" class="w-12 sm:w-16 lg:w-20 shrink-0 -my-3" /></Mock>
     </div>
@@ -99,5 +100,9 @@ const roles = [
       {[['Catalogs','Submission types, decision outcomes and review opinions that match your SOPs.'],['Fields & checklists','Choose required fields and the documents each submission type needs.'],['Fees (optional)','A fee schedule by category and submission type, invoices, waivers and receipts, in your local currency.'],['Letterhead & references','Your committee name, letterhead and reference prefixes on every document.']].map(([t,d]) => <div class="card tile" tabindex="0"><TileMark /><h3 class="font-semibold text-navy text-lg">{t}</h3><p class="mt-2 text-sm">{d}</p></div>)}
     </div>
   </section>
+  <section class="border-t border-slate-200 bg-slate-50"><div class="wrap py-14 max-w-3xl">
+    <p class="eyebrow mark-stroke">Where we started</p>
+    <p class="mt-4 text-lg text-slate-700">VERDICT started with a research ethics committee in Kenya and is built for committees anywhere: configurable outcomes, fees in your currency, and a hosting region chosen per committee.</p>
+  </div></section>
   <Cta />
 </Base>

@@ -16,7 +16,7 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('VERDICT demo 
       <label class="block">Work email *<input class="field mt-1" type="email" name="email" required autocomplete="email" maxlength="200" /></label>
       <label class="block">Organisation *<input class="field mt-1" name="organisation" required autocomplete="organization" maxlength="200" /></label>
       <label class="block">Role *<select class="field mt-1" name="role" required><option value="">Choose…</option>{['Chair','Secretariat','Reviewer','IT','Other'].map(r => <option>{r}</option>)}</select></label>
-      <label class="block">Country *<input class="field mt-1" name="country" required autocomplete="country-name" placeholder="e.g. Kenya" maxlength="100" /></label>
+      <label class="block">Country *<input class="field mt-1" name="country" required autocomplete="country-name" placeholder="Your country" maxlength="100" /></label>
       <label class="block">Committee size (optional)<select class="field mt-1" name="size"><option value="">Choose…</option><option>Under 10 members</option><option>10–25 members</option><option>Over 25 members</option></select></label>
       <label class="block sm:col-span-2">Message<textarea class="field mt-1" name="message" rows="5" maxlength="5000">{presets[topic] || ''}</textarea></label>
       <input type="hidden" name="topic" value={topic} />

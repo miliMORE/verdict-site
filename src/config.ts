@@ -2,7 +2,7 @@ export const SITE = {
   name: 'VERDICT',
   url: 'https://verdictethics.com',
   email: 'collinsmilimo47@gmail.com',
-  description: 'VERDICT is research ethics management software for ethics committees, RECs and IRBs: submissions, review, meetings, decisions and verifiable letters in one place.',
+  description: 'VERDICT is research ethics review software for committees, RECs and IRBs worldwide: submissions, blind review, meetings, decisions and verifiable letters, each committee on its own database.',
 };
 // Feature flags. Keep OFF until Collo has written permission from VIBRI ESRC.
 export const FLAGS = {
