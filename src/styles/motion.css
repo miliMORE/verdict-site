@@ -68,7 +68,7 @@ html.hero-seen .hero-mark * { animation: none !important; }
 .mark-divider.in .md-slash path { stroke-dashoffset: 0; }
 
 /* Inner-page small mark */
-.page-mark .hm-line { transform-box: fill-box; transform-origin: left center; animation: hm-line 420ms var(--ease-verdict) calc(var(--i) * 120ms) both; }
+.page-mark .hm-badge { stroke-dasharray: 1; animation: hm-draw 700ms var(--ease-verdict) both; }
 .page-mark .hm-slash { stroke-dasharray: 1; animation: hm-draw 450ms cubic-bezier(.215,.61,.355,1) 600ms both; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -80,3 +80,13 @@ html.hero-seen .hero-mark * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .hero-mark *, .page-mark *, .tab::after { animation: none !important; }
 }
+
+/* ---------- Hero badge 3D ---------- */
+.hb3d { perspective: 500px; }
+.hb3d-card { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 600ms var(--ease-verdict);
+  animation: hb3d-idle 9s ease-in-out 2.4s infinite; filter: drop-shadow(0 10px 14px rgba(3,12,29,.35)) drop-shadow(0 0 12px rgba(0,130,186,.25)); }
+.hb3d.tracking .hb3d-card { animation: none; transition-duration: 160ms; }
+.hb3d svg { display: block; width: 100%; height: auto; }
+.hb3d-top { position: absolute; inset: 0; transform: translateZ(18px) scale(.94); filter: drop-shadow(0 6px 6px rgba(0,0,0,.35)); }
+@keyframes hb3d-idle { 0%,100% { transform: rotateX(4deg) rotateY(-8deg); } 50% { transform: rotateX(-3deg) rotateY(8deg); } }
+@media (prefers-reduced-motion: reduce) { .hb3d-card { animation: none !important; transform: none !important; } .hb3d-top { transform: none; } }

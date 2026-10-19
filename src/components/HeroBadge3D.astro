@@ -1,0 +1,40 @@
+---
+// Full-logo hero badge with subtle 3D: perspective tilt following the cursor (or a slow idle sway),
+// lines + slash on a raised layer. Transform-only; static under reduced motion.
+import word from '../data/wordmark.txt?raw';
+const { class: cls = '' } = Astro.props;
+---
+<script is:inline>try{sessionStorage.getItem('vm-hero')?document.documentElement.classList.add('hero-seen'):sessionStorage.setItem('vm-hero','1')}catch(e){}</script>
+<div class={`hb3d ${cls}`} aria-hidden="true">
+  <div class="hb3d-card">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="18 11 350 362" class="hero-mark hb3d-base" focusable="false">
+      <rect class="hm-fill" x="46" y="39" width="293" height="304" rx="40" fill="#0b1a33" />
+      <rect class="hm-badge" x="35" y="28" width="315" height="326" rx="50" fill="none" stroke="#ffffff" stroke-width="22" pathLength="1" />
+      <path class="hm-word" d={word.trim()} fill="#ffffff" />
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="18 11 350 362" class="hero-mark hb3d-top" focusable="false">
+      <g fill="#0082ba">
+        <rect class="hm-line" style="--i:0" x="86" y="90" width="213" height="26" />
+        <rect class="hm-line" style="--i:1" x="86" y="140" width="213" height="26" />
+        <rect class="hm-line" style="--i:2" x="86" y="191" width="213" height="26" />
+      </g>
+      <path class="hm-slash" d="M265.5 76.5 108 240.5" fill="none" stroke="#84bd00" stroke-width="25" stroke-linecap="round" pathLength="1" />
+    </svg>
+  </div>
+</div>
+<script>
+  const el = document.querySelector<HTMLElement>('.hb3d');
+  const ok = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const sec = el?.closest('section');
+  if (el && sec) {
+    let raf = 0, rx = 0, ry = 0;
+    sec.addEventListener('pointermove', e => {
+      if (!ok.matches) return;
+      const r = el.getBoundingClientRect();
+      ry = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 500)) * 12;
+      rx = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 400)) * -10;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; el.style.setProperty('--rx', rx + 'deg'); el.style.setProperty('--ry', ry + 'deg'); el.classList.add('tracking'); });
+    }, { passive: true });
+    sec.addEventListener('pointerleave', () => { el.classList.remove('tracking'); el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+  }
+</script>
