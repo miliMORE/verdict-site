@@ -12,5 +12,5 @@ export default defineConfig({
   // adapter serves prerendered files before middleware otherwise.
   output: 'server',
   adapter: node({ mode: 'standalone' }),
-  integrations: [tailwind(), sitemap({ filter: (p) => !p.includes('/customers/') })],
+  integrations: [tailwind(), sitemap({ filter: (p) => !/\/(customers|api|404)(\/|$)/.test(new URL(p).pathname) })],
 });

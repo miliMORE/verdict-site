@@ -157,3 +157,9 @@ html.head-seen .logo:hover .head-mark .hm-slash { animation: hm-draw var(--dur-b
   .nav-progress.is-loading { transform: scaleX(1); transition: none; }
   .nav-progress.is-done { transition: none; }
 }
+
+/* ---------- C3: nav dropdown ---------- */
+.nav-dd-panel { opacity: 0; visibility: hidden; transform: translate(-50%, 6px); transition: opacity var(--dur-fast) var(--ease-verdict), transform var(--dur-fast) var(--ease-verdict), visibility 0s linear var(--dur-fast); }
+.nav-dd.open .nav-dd-panel { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+.nav-dd-btn svg { transition: transform var(--dur-fast); }
+.nav-dd.open .nav-dd-btn svg { transform: rotate(180deg); }
