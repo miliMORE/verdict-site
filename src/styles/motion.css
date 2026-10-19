@@ -33,10 +33,10 @@ html.hero-seen .hero-mark * { animation: none !important; }
 /* ---------- PR2: recurring strokes ---------- */
 .mark-stroke { position: relative; padding-bottom: 10px; display: inline-block; }
 .mark-stroke::after { content: ""; position: absolute; left: 0; bottom: 0; width: 44px; height: 8px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 8'%3E%3Cpath d='M0 2.5h32M0 6h32' stroke='%230082ba' stroke-width='1.5'/%3E%3Cpath d='M22 0.5 15 7.5' stroke='%2384bd00' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 8'%3E%3Cpath d='M0 1.5h32M0 4h32M0 6.5h32' stroke='%230082ba' stroke-width='1.5'/%3E%3Cpath d='M22 0.5 15 7.5' stroke='%2384bd00' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
 .mark-corner { position: relative; }
 .mark-corner::before { content: ""; position: absolute; top: 14px; right: 14px; width: 22px; height: 14px; opacity: .8;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14'%3E%3Cpath d='M2 5h18M2 9h18' stroke='%230082ba' stroke-width='1.5'/%3E%3Cpath d='M14 1 8 13' stroke='%2384bd00' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14'%3E%3Cpath d='M2 4h18M2 7h18M2 10h18' stroke='%230082ba' stroke-width='1.5'/%3E%3Cpath d='M14 1 8 13' stroke='%2384bd00' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
 .tab { position: relative; }
 .tab[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 18px; height: 3px; margin-left: -9px; border-radius: 2px; background: #84bd00;
   transform: rotate(-30deg); animation: tab-strike var(--dur-base) var(--ease-verdict) both; }
@@ -46,13 +46,13 @@ html.hero-seen .hero-mark * { animation: none !important; }
 [data-glow] { position: relative; isolation: isolate; }
 [data-glow] > .wrap { position: relative; z-index: 2; }
 .mark-pattern { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-.mark-pattern svg { position: absolute; top: -48px; left: -48px; width: calc(100% + 48px); height: calc(100% + 48px); animation: mp-drift 60s linear infinite; }
-.mark-pattern .mp-base { opacity: .04; }
-.mark-pattern .mp-bright { opacity: 0; -webkit-mask-image: radial-gradient(220px at calc(var(--mx, -999px) + 48px) calc(var(--my, -999px) + 48px), #000, transparent);
-  mask-image: radial-gradient(220px at calc(var(--mx, -999px) + 48px) calc(var(--my, -999px) + 48px), #000, transparent); transition: opacity var(--dur-base); }
+.mark-pattern svg { position: absolute; top: -56px; left: -56px; width: calc(100% + 56px); height: calc(100% + 56px); animation: mp-drift 60s linear infinite; }
+.mark-pattern .mp-base { opacity: .045; }
+.mark-pattern .mp-bright { opacity: 0; -webkit-mask-image: radial-gradient(220px at calc(var(--mx, -999px) + 56px) calc(var(--my, -999px) + 56px), #000, transparent);
+  mask-image: radial-gradient(220px at calc(var(--mx, -999px) + 56px) calc(var(--my, -999px) + 56px), #000, transparent); transition: opacity var(--dur-base); }
 .glow-on .mark-pattern .mp-bright { opacity: .22; }
 .mp-paused svg { animation-play-state: paused; }
-@keyframes mp-drift { to { transform: translate(48px, 48px); } }
+@keyframes mp-drift { to { transform: translate(56px, 56px); } }
 .cursor-glow { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0; transition: opacity var(--dur-base);
   background: radial-gradient(240px at var(--mx, 50%) var(--my, 50%), rgba(132,189,0,.08), rgba(0,130,186,.18) 30%, transparent 100%); }
 .glow-on .cursor-glow { opacity: 1; }
