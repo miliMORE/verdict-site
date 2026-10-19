@@ -1,0 +1,59 @@
+---
+// Onboarding stepper. Plain <ol> that reads fine with JS off. On lg+, a sticky rail of node buttons
+// tracks the step in view (rAF-throttled scroll), fills the rail and ticks completed nodes with the slash.
+import StepIcon from './icons/StepIcon.astro';
+import { STEPS } from '../data/onboarding';
+---
+<div class="stepper lg:grid lg:grid-cols-[17rem_1fr] lg:gap-14">
+  <nav class="hidden lg:block" aria-label="Onboarding steps">
+    <div class="sticky top-28">
+      <div class="relative">
+        <span class="rail-track" aria-hidden="true"></span><span class="rail-fill" aria-hidden="true"></span>
+        <ul class="relative space-y-3">
+          {STEPS.map((s, i) => (
+            <li><button type="button" class="node group" data-target={`step-${s.id}`} aria-controls={`step-${s.id}`}>
+              <span class="node-dot" aria-hidden="true"><span class="node-num">{i + 1}</span><svg viewBox="0 0 20 20" class="node-tick"><path d="M14 4 6 16" pathLength="1" /></svg></span>
+              <span class="node-label">{s.title}</span>
+            </button></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <ol class="space-y-6">
+    {STEPS.map((s, i) => (
+      <li id={`step-${s.id}`} class="step-card scroll-mt-28" aria-current={i === 0 ? 'step' : undefined}>
+        <div class="flex items-start gap-4">
+          <span class="step-icon"><StepIcon name={s.icon} /></span>
+          <div class="min-w-0">
+            <p class="text-xs font-semibold uppercase tracking-wider text-brand">Step {i + 1} of {STEPS.length}</p>
+            <h2 class="mt-1 text-xl sm:text-2xl font-semibold text-navy">{s.title}</h2>
+            <p class="mt-2 text-lg text-slate-700">{s.benefit}</p>
+          </div>
+        </div>
+        <dl class="mt-5 grid sm:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-brand-light/60 p-4"><dt class="text-xs font-semibold uppercase tracking-wider text-brand-dark">What we do</dt><dd class="mt-1 text-slate-700">{s.we}</dd></div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4"><dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">What you do</dt><dd class="mt-1 text-slate-700">{s.you}</dd></div>
+        </dl>
+      </li>
+    ))}
+  </ol>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('.stepper');
+  if (root) {
+    const items = [...root.querySelectorAll<HTMLLIElement>('ol > li')];
+    const nodes = [...root.querySelectorAll<HTMLButtonElement>('.node')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const set = (idx: number) => {
+      items.forEach((li, i) => i === idx ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'));
+      nodes.forEach((n, i) => { n.classList.toggle('is-active', i === idx); n.classList.toggle('is-done', i < idx); i === idx ? n.setAttribute('aria-current', 'step') : n.removeAttribute('aria-current'); });
+      root.style.setProperty('--progress', String(idx / (items.length - 1)));
+    };
+    let lock = 0, raf = 0;
+    const pick = () => { raf = 0; if (Date.now() < lock) return; const line = innerHeight * 0.4; let idx = 0; items.forEach((li, i) => { if (li.getBoundingClientRect().top <= line) idx = i; }); set(idx); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(pick); }, { passive: true });
+    nodes.forEach((n, i) => n.addEventListener('click', () => { lock = Date.now() + 1200; items[i].scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' }); set(i); }));
+    set(0);
+  }
+</script>

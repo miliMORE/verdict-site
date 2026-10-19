@@ -90,3 +90,22 @@ html.hero-seen .hero-mark * { animation: none !important; }
 .hb3d-top { position: absolute; inset: 0; transform: translateZ(18px) scale(.94); filter: drop-shadow(0 6px 6px rgba(0,0,0,.35)); }
 @keyframes hb3d-idle { 0%,100% { transform: rotateX(4deg) rotateY(-8deg); } 50% { transform: rotateX(-3deg) rotateY(8deg); } }
 @media (prefers-reduced-motion: reduce) { .hb3d-card { animation: none !important; transform: none !important; } .hb3d-top { transform: none; } }
+
+/* ---------- PR3: stepper ---------- */
+.step-card { border: 1px solid #e2e8f0; border-radius: 1rem; background: #fff; padding: 1.5rem; transition: border-color var(--dur-base), box-shadow var(--dur-base); }
+.step-card[aria-current="step"] { border-color: #0082ba; box-shadow: 0 10px 30px -12px rgba(0,130,186,.35); }
+.step-icon { display: grid; place-items: center; flex: none; height: 3rem; width: 3rem; border-radius: .9rem; background: #e6f4fa; color: #0082ba; }
+.rail-track, .rail-fill { position: absolute; left: 1.15rem; top: 1.2rem; bottom: 1.2rem; width: 2px; border-radius: 2px; }
+.rail-track { background: #e2e8f0; }
+.rail-fill { background: #0082ba; transform-origin: top; transform: scaleY(var(--progress, 0)); transition: transform var(--dur-slow) var(--ease-verdict); }
+.node { display: flex; align-items: center; gap: .85rem; width: 100%; text-align: left; border-radius: .75rem; padding: .35rem .5rem .35rem 0; color: #475569; font-weight: 600; font-size: .95rem; }
+.node:hover .node-label { color: #030c1d; }
+.node:focus-visible { outline: 2px solid #0082ba; outline-offset: 2px; }
+.node-dot { position: relative; display: grid; place-items: center; flex: none; height: 2.3rem; width: 2.3rem; border-radius: 999px; background: #fff; border: 2px solid #cbd5e1; color: #64748b; font-size: .85rem; transition: all var(--dur-base) var(--ease-verdict); }
+.node.is-active .node-dot { border-color: #0082ba; background: #0082ba; color: #fff; box-shadow: 0 0 0 5px rgba(0,130,186,.15); }
+.node.is-active .node-label { color: #030c1d; }
+.node.is-done .node-dot { border-color: #0082ba; color: #0082ba; }
+.node-tick { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #84bd00; stroke-width: 2.5; stroke-linecap: round; }
+.node-tick path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--dur-base) var(--ease-verdict); }
+.node.is-done .node-tick path { stroke-dashoffset: 0; }
+.node.is-done .node-num { opacity: 0; }
