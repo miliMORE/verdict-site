@@ -2,6 +2,8 @@
 import TileMark from '../components/TileMark.astro';
 import Base from '../layouts/Base.astro';
 import Mock from '../components/Mock.astro';
+import Stat from '../components/Stat.astro';
+import { MODULES } from '../data/modules';
 import WhoFor from '../components/WhoFor.astro';
 import Walkthrough from '../components/Walkthrough.astro';
 import Cta from '../components/Cta.astro';
@@ -63,8 +65,18 @@ const roles = [
   <section class="bg-slate-50"><div class="wrap py-20">
     <p class="eyebrow mark-stroke">The workflow</p>
     <h2 class="h2 mt-2">One path, every step recorded.</h2>
-    <ol class="mt-10 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">{steps.map((s, i) => <li class="card !p-4 text-center"><span class="block text-xs font-semibold text-brand-dark">Step {i + 1}</span><span class="font-semibold text-navy">{s}</span></li>)}</ol>
+    <div class="wf mt-10"><span class="wf-line" aria-hidden="true"></span><ol class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">{steps.map((s, i) => <li class="card !p-4 text-center" style={`--i:${i}`}><span class="block text-xs font-semibold text-brand-dark">Step {i + 1}</span><span class="font-semibold text-navy">{s}</span></li>)}</ol></div>
   </div></section>
+
+  <section class="wrap py-16 border-t border-slate-200">
+    <h2 class="sr-only">VERDICT in numbers</h2>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+      <Stat n={MODULES.length} label="product modules on one study record" source="src/data/modules.ts" />
+      <Stat n={8} label="review pathways built in, from full board to reliance" source="VERDICT main 0b496f6 src/lib/review-pathways.ts SUBMISSION_REVIEW_PATHWAYS" />
+      <Stat n={1} label="separate database per committee" source="F21" />
+      <Stat n={30} label="minute demo, set up your way" source="Cta copy" />
+    </div>
+  </section>
 
   <Walkthrough id="wt-home" />
 

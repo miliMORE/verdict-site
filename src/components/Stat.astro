@@ -1,0 +1,8 @@
+---
+// A count-up stat. The final value is always in the HTML (no-JS / screen readers); JS only animates the digits.
+const { n, label, source } = Astro.props as { n: number; label: string; source: string };
+---
+<div class="stat text-center" data-source={source}>
+  <p class="text-4xl sm:text-5xl font-bold text-navy tabular-nums" aria-hidden="true"><span data-count={n}>{n}</span></p>
+  <p class="mt-2 font-medium text-slate-700"><span class="sr-only">{n} </span>{label}</p>
+</div>

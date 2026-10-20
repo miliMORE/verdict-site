@@ -180,3 +180,37 @@ html.head-seen .logo:hover .head-mark .hm-slash { animation: hm-draw var(--dur-b
   .wt-panel [data-step], .wt-panel .wt-bar, .wt-panel .wt-stamp { transition: none !important; opacity: 1 !important; transform: none; }
   .wt-panel .wt-stamp { transform: translateY(-50%); }
 }
+
+/* PR6 micro-interactions */
+.check::before { content: ""; top: .3em; width: 1em; height: .8em; background: currentColor;
+  -webkit-mask: var(--slash-tick) no-repeat center / contain; mask: var(--slash-tick) no-repeat center / contain; }
+:root { --slash-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M2 9.5 6.4 13.6 17.6 2' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.nav-u { position: relative; }
+.nav-u::before, .nav-u::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: #0082ba; transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-verdict); }
+.nav-u::before { bottom: -7px; } .nav-u::after { bottom: -11px; right: 35%; transition-delay: 60ms; }
+.nav-u:hover::before, .nav-u:hover::after, .nav-u:focus-visible::before, .nav-u:focus-visible::after, .nav-u[aria-current]::before, .nav-u[aria-current]::after, .nav-u.is-active::before, .nav-u.is-active::after { transform: scaleX(1); }
+.press { transition: transform var(--dur-fast) var(--ease-verdict), background-color var(--dur-fast); }
+.press:active { transform: scale(.98); }
+[data-magnetic] { transition: transform 260ms var(--ease-verdict), background-color var(--dur-fast); }
+[data-magnetic].mag-on { transition: background-color var(--dur-fast); }
+.mag-label { display: inline-block; transition: transform 260ms var(--ease-verdict); }
+[data-magnetic].mag-on .mag-label { transition: none; }
+.lw-logo { transition: transform var(--dur-base) var(--ease-verdict); }
+.logo-wall li:hover .lw-logo { transform: translateY(-2px); }
+/* Workflow steps light up in sequence, joined by a drawn line (lg). Only armed by JS when below the fold. */
+.wf { position: relative; }
+.wf { isolation: isolate; }
+.wf li { position: relative; isolation: isolate; transition: border-color var(--dur-base) var(--ease-verdict), transform var(--dur-base) var(--ease-verdict); transition-delay: calc(var(--i) * 110ms); }
+.wf li::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #e6f3f9; opacity: 0; z-index: 0; transition: opacity var(--dur-base) calc(var(--i) * 110ms); }
+.wf li > * { position: relative; z-index: 1; }
+.wf-line { display: none; }
+@media (min-width: 1024px) { .wf-line { display: block; position: absolute; left: 4%; right: 4%; top: 50%; height: 2px; background: #0082ba; opacity: .35; transform-origin: left; z-index: -2; transition: transform 1s var(--ease-verdict); } }
+.wf-arm li { border-color: #e2e8f0; }
+.wf-arm .wf-line { transform: scaleX(0); }
+.wf-arm.in li { border-color: rgb(0 130 186 / .4); }
+.wf-arm.in li::after { opacity: 1; }
+.wf-arm.in .wf-line { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-u::before, .nav-u::after, .press, [data-magnetic], .mag-label, .lw-logo, .wf li, .wf li::after, .wf-line { transition: none !important; }
+  .press:active, .logo-wall li:hover .lw-logo { transform: none; }
+}
