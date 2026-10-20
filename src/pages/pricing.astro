@@ -2,6 +2,11 @@
 import TileMark from '../components/TileMark.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+const faq = [
+  { q: 'Why is there no price on this page?', a: 'Because every committee is quoted individually, per committee and per year, based on what it needs and its committee type.' },
+  { q: 'What do you need from us for a quote?', a: 'A short description of your committee: the kind of committee, roughly how many submissions you handle, and which options, such as billing, you want.' },
+  { q: 'If we charge review fees, who do applicants pay?', a: 'Your committee. With the optional billing module, you set the fee schedule and payment channels, and invoices are issued in your committee’s name.' },
+];
 ---
 <Base title="Pricing" description="How VERDICT pricing works: an annual subscription per committee, quoted individually for your needs and committee type. Request a quote.">
   <PageHero eyebrow="Pricing" title="Pricing that fits your committee." sub="VERDICT is priced per committee, per year. Every quote is prepared individually, based on what your committee needs and the type of committee you are, so there is no single list price." />
@@ -16,4 +21,16 @@ import PageHero from '../components/PageHero.astro';
       <a href="/contact?topic=pricing" class="btn-primary mt-6">Request a quote</a>
     </div>
   </section>
+  <section class="bg-slate-50 border-t border-slate-200"><div class="wrap py-16 max-w-3xl">
+    <h2 class="h2">How pricing works</h2>
+    <ul class="mt-6 space-y-3 text-lg">
+      <li class="check">An annual subscription for each committee.</li>
+      <li class="check">Each quote is prepared individually, based on what your committee needs and the type of committee you are.</li>
+      <li class="check">There is no public price list, because no two committees are set up the same way.</li>
+      <li class="check">Onboarding and training for your team are part of every committee's setup.</li>
+    </ul>
+    <h2 class="h2 mt-14">Pricing questions</h2>
+    <div class="mt-6 divide-y divide-slate-200 border-y border-slate-200">{faq.map(f => <details class="py-4"><summary class="cursor-pointer font-semibold text-navy">{f.q}</summary><p class="mt-2">{f.a}</p></details>)}</div>
+    <a href="/contact?topic=pricing" class="btn-primary mt-10">Request a quote</a>
+  </div></section>
 </Base>

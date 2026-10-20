@@ -21,6 +21,7 @@ const showFilters = countries.length + types.length > 2;
         {types.map(t => <button type="button" class="tab rounded-full px-4 py-2 text-sm font-semibold border border-slate-300" data-filter={`t:${t}`} aria-pressed="false">{TYPE_LABEL[t]}</button>)}
       </div>
     )}
+    <h2 class="sr-only">Committees</h2>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="partner-grid">
       {ps.map(p => <div data-c={p.country} data-t={p.type ?? ''}><PartnerCard p={p} /></div>)}
     </div>

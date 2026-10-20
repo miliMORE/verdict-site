@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 const items = [
   ['Separate deployment and database per committee','Each committee runs on its own deployment with its own database. One committee\'s data is never stored with another\'s.'],
-  ['Hosting','VERDICT is hosted on Railway. The region is chosen per committee from the regions Railway offers (US, EU and Southeast Asia). In-country hosting is not available on Railway today; if your committee needs it, talk to us and we can discuss options.'],
+  ['Hosting','VERDICT is hosted on Railway. The region is chosen per committee from the regions Railway offers: US West (California), US East (Virginia), EU West (Amsterdam) and Southeast Asia (Singapore). In-country hosting is not available today.'],
   ['Access control','Role-based permissions with configurable capabilities, sign-in attempt limits, password history and password reset.'],
   ['Audit trail','Key actions are recorded in an audit log that administrators can review.'],
   ['Verifiable documents','Approval letters, query letters and invoices can be checked by anyone on a public verification page.'],
@@ -18,6 +18,13 @@ const items = [
     <!-- TODO [verify]: mention encryption at rest only after confirming Railway's current statement. -->
     <!-- TODO [verify]: describe backups only once Railway backups + off-platform pg_dump are set up and a restore has been tested. -->
     <!-- TODO [only once drafted]: controller/processor roles, DPA and sub-processor list (Railway, email provider) available on request. -->
+  </section>
+  <!-- Railway regions re-checked 20 Oct 2026 at docs.railway.com/deployments/regions. -->
+  <section class="wrap pb-16 max-w-3xl">
+    <h2 class="h2">What we don't offer yet</h2>
+    <p class="mt-4">So your vendor review has no surprises, these are not available today:</p>
+    <ul class="mt-6 grid sm:grid-cols-2 gap-3">{['Single sign-on (SSO)', 'Two-factor sign-in', 'In-country hosting', 'Third-party certification'].map(x => <li class="rounded-xl border border-dashed border-slate-300 bg-white px-4 py-3 font-medium text-navy">{x}</li>)}</ul>
+    <p class="mt-6">Ask us if you need any of these. <a href="/contact?topic=security" class="font-semibold text-brand-dark hover:underline">Talk to us →</a></p>
   </section>
   <section class="bg-slate-50"><div class="wrap py-16 max-w-3xl">
     <h2 class="h2">Regulations and your obligations</h2>

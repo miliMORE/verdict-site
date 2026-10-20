@@ -1,0 +1,17 @@
+---
+export const prerender = true;
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import { FAQ } from '../data/faq';
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title="FAQ" description="Answers about VERDICT: who it is for, configuration, hosting, sign-in, letter verification, onboarding and certification.">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <PageHero eyebrow="FAQ" title="Questions committees ask us." sub="Straight answers, including what VERDICT does not do yet." />
+  <section class="wrap py-16 max-w-3xl">
+    <div class="divide-y divide-slate-200 border-y border-slate-200">{FAQ.map(f => <details class="py-5"><summary class="cursor-pointer text-lg font-semibold text-navy">{f.q}</summary><p class="mt-3">{f.a}</p></details>)}</div>
+    <p class="mt-8">More detail: <a href="/security" class="font-semibold text-brand-dark hover:underline">Security</a> · <a href="/how-it-works" class="font-semibold text-brand-dark hover:underline">How it works</a> · <a href="/pricing" class="font-semibold text-brand-dark hover:underline">Pricing</a></p>
+  </section>
+  <Cta />
+</Base>
