@@ -3,6 +3,14 @@
 import { onPage } from './lifecycle';
 onPage(signal => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Pause infinite CSS loops (pattern drift, badge idle) off-screen and in hidden tabs.
+  const vis = () => document.documentElement.classList.toggle('tab-hidden', document.hidden);
+  document.addEventListener('visibilitychange', vis, { signal }); vis();
+  if ('IntersectionObserver' in window) {
+    const lo = new IntersectionObserver(es => es.forEach(e => (e.target as HTMLElement).classList.toggle('loop-off', !e.isIntersecting)));
+    document.querySelectorAll('.mark-pattern, .hb3d').forEach(el => lo.observe(el));
+    signal.addEventListener('abort', () => lo.disconnect());
+  }
   if (reduce || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; io.unobserve(e.target); const el = e.target as HTMLElement;

@@ -214,3 +214,6 @@ html.head-seen .logo:hover .head-mark .hm-slash { animation: hm-draw var(--dur-b
   .nav-u::before, .nav-u::after, .press, [data-magnetic], .mag-label, .lw-logo, .wf li, .wf li::after, .wf-line { transition: none !important; }
   .press:active, .logo-wall li:hover .lw-logo { transform: none; }
 }
+
+/* PR7: pause decorative loops when the tab is hidden or the element is off-screen. */
+html.tab-hidden .mark-pattern svg, html.tab-hidden .hb3d-card, .loop-off .mark-pattern svg, .loop-off.hb3d-card, .loop-off .hb3d-card { animation-play-state: paused !important; }

@@ -86,7 +86,7 @@ const roles = [
     <h2 class="h2 mt-2">Real impact, role by role.</h2>
     <div class="mt-8">
       <div role="tablist" class="flex flex-wrap gap-2" aria-label="Roles">
-        {roles.map((r, i) => <button role="tab" id={`tab-${r.id}`} aria-controls={`panel-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} class="tab rounded-full px-4 py-2 text-sm font-semibold border border-slate-300 aria-selected:bg-brand aria-selected:text-white aria-selected:border-brand">{r.t}</button>)}
+        {roles.map((r, i) => <button role="tab" id={`tab-${r.id}`} aria-controls={`panel-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="tab rounded-full px-4 py-2 text-sm font-semibold border border-slate-300 aria-selected:bg-brand aria-selected:text-white aria-selected:border-brand">{r.t}</button>)}
       </div>
       {roles.map((r, i) => (
         <div role="tabpanel" id={`panel-${r.id}`} aria-labelledby={`tab-${r.id}`} hidden={i !== 0} class="mt-8 grid lg:grid-cols-2 gap-10 items-center">

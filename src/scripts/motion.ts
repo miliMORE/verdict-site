@@ -15,8 +15,10 @@ onPage(signal => {
     const els = [...document.querySelectorAll<HTMLElement>(SEL)].filter(el => el.getBoundingClientRect().top > innerHeight * 0.92);
     if (!els.length) return;
     document.documentElement.classList.add('js-motion');
-    gsap.set(els, { autoAlpha: 0, y: 16 });
-    ST.batch(els, { start: 'top 90%', once: true, onEnter: (b: Element[]) => gsap.to(b, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out', stagger: 0.06, clearProps: 'transform,opacity,visibility' }) });
+    gsap.set(els, { opacity: 0, y: 16 }); // opacity, not autoAlpha: hidden-but-focusable, so keyboard order never skips cards
+    ST.batch(els, { start: 'top 90%', once: true, onEnter: (b: Element[]) => gsap.to(b, { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out', stagger: 0.06, clearProps: 'transform,opacity,visibility' }) });
+    // A keyboard user tabbing into a not-yet-revealed card sees it at once.
+    document.addEventListener('focusin', e => { const t = (e.target as Element).closest?.(SEL); if (t && els.includes(t as HTMLElement)) gsap.to(t, { opacity: 1, y: 0, duration: 0.2, clearProps: 'transform,opacity' }); }, { signal });
     signal.addEventListener('abort', () => { ST.getAll().forEach((t: any) => t.kill()); gsap.killTweensOf(els); gsap.set(els, { clearProps: 'all' }); });
   });
 });
