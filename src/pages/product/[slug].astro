@@ -1,0 +1,8 @@
+---
+export const prerender = true;
+import ModulePage from '../../layouts/ModulePage.astro';
+import { MODULES, type Module } from '../../data/modules';
+export function getStaticPaths() { return MODULES.map(m => ({ params: { slug: m.slug }, props: { m } })); }
+const { m } = Astro.props as { m: Module };
+---
+<ModulePage m={m} />

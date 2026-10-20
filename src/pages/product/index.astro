@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
+import TileMark from '../../components/TileMark.astro';
+import { MODULES, OTHER } from '../../data/modules';
+---
+<Base title="Features: ethics committee management software" description="VERDICT modules on one study record: applications, review, meetings, verifiable letters, communications, optional billing, reports and audit.">
+  <PageHero eyebrow="Product" title="Everything a research ethics committee runs on." sub="Modules that share one study record, from first submission to the signed letter and every amendment after it." />
+  <section class="wrap py-16">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {MODULES.map(m => (
+        <a id={m.slug === 'letters' ? 'decisions' : m.slug === 'reporting' ? 'reports' : m.slug} href={`/product/${m.slug}`} class="card tile flex flex-col scroll-mt-24">
+          <TileMark />
+          <h2 class="text-xl font-semibold text-navy">{m.nav}</h2>
+          <p class="mt-2">{m.sub}</p>
+          <ul class="mt-4 space-y-2 text-sm">{m.does.slice(0, 3).map(b => <li class="check" data-f={b.f}>{b.t}</li>)}</ul>
+          <span class="mt-auto pt-5 font-semibold text-brand-dark">Explore {m.nav.replace(' (optional)', '')} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="bg-slate-50 border-t border-slate-200"><div class="wrap py-14 grid md:grid-cols-2 gap-6">
+    {OTHER.map(o => <div id={o.t.toLowerCase()} class="card tile scroll-mt-24" tabindex="0"><TileMark /><h2 class="text-xl font-semibold text-navy">{o.t}</h2><ul class="mt-4 space-y-2">{o.b.map(b => <li class="check" data-f={b.f}>{b.t}</li>)}</ul></div>)}
+  </div></section>
+  <Cta />
+</Base>

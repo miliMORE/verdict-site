@@ -1,0 +1,30 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Mock from '../components/Mock.astro';
+import Cta from '../components/Cta.astro';
+import TileMark from '../components/TileMark.astro';
+import { bySlug, type Module } from '../data/modules';
+interface Props { m: Module }
+const { m } = Astro.props;
+---
+<Base title={m.title} description={m.description}>
+  <PageHero eyebrow={m.nav} title={m.h1} sub={m.sub} />
+  <section class="wrap py-16 grid lg:grid-cols-2 gap-12 items-start">
+    <div>
+      <p class="eyebrow mark-stroke">What it does</p>
+      <ul class="mt-6 space-y-3 text-lg">{m.does.map(b => <li class="check" data-f={b.f}>{b.t}</li>)}</ul>
+    </div>
+    <div class="lg:sticky lg:top-28"><Mock label={m.nav} rows={m.mock} /></div>
+  </section>
+  <section class="bg-slate-50 border-y border-slate-200"><div class="wrap py-14">
+    <p class="eyebrow mark-stroke">Configured by you</p>
+    <div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-6">{m.configured.map(c => <div class="card tile" tabindex="0"><TileMark /><h2 class="font-semibold text-navy text-lg">{c.where}</h2><p class="mt-2">Your administrators set {c.what}.</p></div>)}</div>
+  </div></section>
+  <section class="wrap py-14">
+    <p class="eyebrow mark-stroke">Related modules</p>
+    <div class="mt-6 grid sm:grid-cols-2 gap-6">{m.related.map(s => { const r = bySlug(s); return <a href={`/product/${r.slug}`} class="card tile block"><TileMark /><h2 class="font-semibold text-navy text-lg">{r.nav} →</h2><p class="mt-2">{r.sub}</p></a>; })}</div>
+    <p class="mt-8"><a href="/product" class="font-semibold text-brand-dark hover:underline">← All features</a></p>
+  </section>
+  <Cta />
+</Base>
