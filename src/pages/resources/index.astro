@@ -1,0 +1,19 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import TileMark from '../../components/TileMark.astro';
+import Cta from '../../components/Cta.astro';
+import { getCollection } from 'astro:content';
+const items = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Resources for ethics committees" description="Practical guides and a downloadable checklist for research ethics committees and their secretariats.">
+  <PageHero eyebrow="Resources" title="Practical guides for ethics committees." sub="Short, practical guides for secretariats and chairs, useful whether or not you use VERDICT." />
+  <section class="wrap py-16 grid md:grid-cols-3 gap-6">
+    {items.map(r => <a href={`/resources/${r.id}`} class="card tile flex flex-col"><TileMark />
+      <p class="text-sm font-semibold uppercase tracking-wide text-brand-dark">{r.data.kind}{r.data.download && ' · PDF'}</p>
+      <h2 class="mt-2 text-xl font-semibold text-navy">{r.data.title}</h2><p class="mt-2">{r.data.description}</p>
+      <span class="mt-auto pt-5 font-semibold text-brand-dark">Read →</span></a>)}
+  </section>
+  <Cta />
+</Base>

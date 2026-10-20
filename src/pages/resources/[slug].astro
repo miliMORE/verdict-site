@@ -1,0 +1,19 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() { return (await getCollection('resources')).map(r => ({ params: { slug: r.id }, props: { r } })); }
+const { r } = Astro.props as any;
+const { Content } = await render(r);
+---
+<Base title={r.data.title} description={r.data.description}>
+  <PageHero eyebrow={r.data.kind} title={r.data.title} sub={r.data.description} />
+  <article class="wrap py-16 max-w-3xl prose-v">
+    {r.data.download && <p><a href={r.data.download.href} class="btn-outline" download>{r.data.download.label}</a></p>}
+    <Content />
+    <p class="pt-6"><a href="/resources" class="font-semibold text-brand-dark hover:underline">← All resources</a></p>
+  </article>
+  <Cta />
+</Base>

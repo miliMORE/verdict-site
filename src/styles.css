@@ -16,3 +16,11 @@
   .field { @apply w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30; }
 }
 [hidden] { display: none !important; }
+@layer components {
+  .prose-v { @apply text-lg text-slate-700; }
+  .prose-v > * + * { @apply mt-5; }
+  .prose-v h2 { @apply mt-12 text-2xl font-bold text-navy; }
+  .prose-v ul { @apply space-y-2 pl-6 list-disc marker:text-accent-dark; }
+  .prose-v strong { @apply text-navy font-semibold; }
+  .prose-v a:not([class]) { @apply font-semibold text-brand-dark underline underline-offset-2; }
+}
