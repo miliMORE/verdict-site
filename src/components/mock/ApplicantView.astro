@@ -1,0 +1,11 @@
+---
+import Frame from './Frame.astro';
+const docs = ['Protocol v1.2', 'Participant information and consent form', 'Data collection tools', 'Investigator CVs', 'Institutional approval letter'];
+---
+<Frame label="Applicant view: checklist complete, submission moves from Submitted to Screening">
+  <div class="flex items-center justify-between gap-3"><p class="text-xs font-semibold uppercase tracking-wide text-slate-600">Applicant · Demo study 2026-014</p>
+    <span class="wt-chip rounded-full bg-brand-light text-brand-dark px-2.5 py-1 text-xs font-semibold" data-step style="--i:6"><span class="wt-from">Submitted</span> → Screening</span></div>
+  <p class="font-semibold text-navy">Initial submission checklist</p>
+  <ul class="space-y-2">{docs.map((d, i) => <li class="flex items-center gap-3 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2" data-step style={`--i:${i}`}><span class="grid place-items-center h-5 w-5 rounded-full bg-accent-dark text-white text-[11px] font-bold">✓</span>{d}</li>)}</ul>
+  <p class="text-xs text-slate-600" data-step style="--i:5">5 of 5 required documents · all required fields complete</p>
+</Frame>

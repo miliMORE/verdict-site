@@ -1,0 +1,13 @@
+---
+import Frame from './Frame.astro';
+const ops = ['Satisfactory', 'Requires clarification', 'Not satisfactory'];
+---
+<Frame label="Reviewer view: invitation accepted, opinion recorded while other opinions stay hidden">
+  <p class="text-xs font-semibold uppercase tracking-wide text-slate-600">Reviewer · Demo study 2026-014</p>
+  <div class="rounded-lg border border-slate-200 p-3 flex items-center justify-between gap-3" data-step style="--i:0">
+    <span>You are invited to review this study.</span><span class="rounded-md bg-brand text-white px-3 py-1 text-xs font-semibold">Accept</span></div>
+  <p class="font-semibold text-navy" data-step style="--i:1">Your opinion</p>
+  <div class="space-y-2">{ops.map((o, i) => <div class="flex items-center gap-3 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2" data-step style={`--i:${i + 2}`}><span class:list={['h-4 w-4 rounded-full border-2', i === 0 ? 'border-brand bg-brand wt-pick' : 'border-slate-400']}></span>{o}</div>)}</div>
+  <div class="rounded-lg bg-slate-50 border border-dashed border-slate-300 px-3 py-2 text-slate-600" data-step style="--i:5">Comment: “Consent form wording is clear and appropriate.”</div>
+  <p class="text-xs text-slate-600" data-step style="--i:6">Other reviewers’ opinions stay hidden until you submit yours.</p>
+</Frame>

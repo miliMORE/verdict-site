@@ -1,0 +1,58 @@
+---
+import ApplicantView from './mock/ApplicantView.astro';
+import ReviewerView from './mock/ReviewerView.astro';
+import SecretariatView from './mock/SecretariatView.astro';
+const { id = 'wt' } = Astro.props as { id?: string };
+const steps = [
+  { k: 'applicant', t: 'Applicant', h: 'Submit a complete package.', b: 'Applicants work through your checklist, and the study moves to screening only when everything required is there.' },
+  { k: 'reviewer', t: 'Reviewer', h: 'Review independently.', b: 'Reviewers accept the invitation and record their opinion without seeing anyone else’s first.' },
+  { k: 'secretariat', t: 'Secretariat', h: 'Run the decision.', b: 'The secretariat sees who has responded, books the meeting slot and issues a versioned, verifiable letter.' },
+];
+---
+<section class="wt" data-walk>
+  <div class="wt-stick"><div class="wrap py-16 w-full grid lg:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="eyebrow">Product walkthrough</p>
+      <h2 class="h2 mt-2">One study, three seats at the table.</h2>
+      <div role="tablist" aria-label="Walkthrough roles" class="mt-8 flex flex-wrap gap-2">
+        {steps.map((s, i) => <button role="tab" id={`${id}-tab-${s.k}`} aria-controls={`${id}-panel-${s.k}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="rounded-full px-4 py-2 text-sm font-semibold border border-slate-300 aria-selected:bg-brand aria-selected:text-white aria-selected:border-brand">{i + 1}. {s.t}</button>)}
+      </div>
+      <div class="wt-copy mt-6 min-h-[7rem]">{steps.map((s, i) => <div data-copy={i} hidden={i !== 0}><p class="text-xl font-semibold text-navy">{s.h}</p><p class="mt-2 text-lg">{s.b}</p></div>)}</div>
+      <div class="wt-rail hidden lg:block mt-6 h-0.5 bg-slate-200 rounded" aria-hidden="true"><div class="wt-rail-fill h-full bg-brand rounded origin-left"></div></div>
+    </div>
+    <div class="wt-stage">
+      {steps.map((s, i) => <div role="tabpanel" id={`${id}-panel-${s.k}`} aria-labelledby={`${id}-tab-${s.k}`} hidden={i !== 0} class:list={['wt-panel', i === 0 && 'is-on']}>
+        {i === 0 ? <ApplicantView /> : i === 1 ? <ReviewerView /> : <SecretariatView />}
+      </div>)}
+    </div>
+  </div></div>
+</section>
+<script>
+  import { onPage } from '../scripts/lifecycle';
+  onPage(signal => {
+    const mq = matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+    document.querySelectorAll<HTMLElement>('[data-walk]').forEach(sec => {
+      const tabs = [...sec.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+      const panels = [...sec.querySelectorAll<HTMLElement>('[role=tabpanel]')];
+      const copies = [...sec.querySelectorAll<HTMLElement>('[data-copy]')];
+      const fill = sec.querySelector<HTMLElement>('.wt-rail-fill');
+      let cur = 0, raf = 0;
+      const show = (n: number) => {
+        if (n === cur) return; cur = n;
+        tabs.forEach((t, i) => { const on = i === n; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+        panels.forEach((p, i) => { p.hidden = i !== n; p.classList.remove('is-on'); });
+        copies.forEach((c, i) => { c.hidden = i !== n; });
+        requestAnimationFrame(() => panels[n].classList.add('is-on'));
+      };
+      const range = () => { const r = sec.getBoundingClientRect(); return { top: r.top + scrollY, len: sec.offsetHeight - innerHeight }; };
+      const onScroll = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; if (!mq.matches) return; const { top, len } = range(); const p = Math.min(1, Math.max(0, (scrollY - top) / Math.max(1, len))); if (fill) fill.style.transform = `scaleX(${p})`; show(Math.min(tabs.length - 1, Math.floor(p * tabs.length))); }); };
+      const go = (i: number, smooth: boolean) => { show(i); if (mq.matches) { const { top, len } = range(); scrollTo({ top: top + len * ((i + 0.5) / tabs.length), behavior: smooth ? 'smooth' : 'auto' }); } };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => go(i, true), { signal });
+        t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = (i + d + tabs.length) % tabs.length; go(n, false); tabs[n].focus({ preventScroll: true }); }, { signal });
+      });
+      addEventListener('scroll', onScroll, { passive: true, signal });
+      onScroll();
+    });
+  });
+</script>

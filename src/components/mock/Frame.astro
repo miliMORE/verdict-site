@@ -1,0 +1,8 @@
+---
+// Browser frame for illustrative mock UIs. All data shown is fictional (never real committee data).
+const { label } = Astro.props as { label: string };
+---
+<div class="rounded-2xl border border-slate-200 bg-white shadow-xl overflow-hidden" role="img" aria-label={`Illustration with fictional data: ${label}`}>
+  <div class="flex items-center gap-1.5 px-4 py-3 bg-slate-100 border-b border-slate-200" aria-hidden="true"><span class="h-3 w-3 rounded-full bg-red-300"></span><span class="h-3 w-3 rounded-full bg-amber-300"></span><span class="h-3 w-3 rounded-full bg-green-300"></span><span class="ml-3 text-xs text-slate-600">yourcommittee.verdictethics.com</span></div>
+  <div class="p-5 space-y-3 text-sm text-slate-700" aria-hidden="true"><slot /></div>
+</div>

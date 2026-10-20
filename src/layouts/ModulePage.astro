@@ -2,6 +2,9 @@
 import Base from './Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Mock from '../components/Mock.astro';
+import ApplicantView from '../components/mock/ApplicantView.astro';
+import ReviewerView from '../components/mock/ReviewerView.astro';
+import SecretariatView from '../components/mock/SecretariatView.astro';
 import Cta from '../components/Cta.astro';
 import TileMark from '../components/TileMark.astro';
 import { bySlug, type Module } from '../data/modules';
@@ -15,7 +18,7 @@ const { m } = Astro.props;
       <p class="eyebrow mark-stroke">What it does</p>
       <ul class="mt-6 space-y-3 text-lg">{m.does.map(b => <li class="check" data-f={b.f}>{b.t}</li>)}</ul>
     </div>
-    <div class="lg:sticky lg:top-28"><Mock label={m.nav} rows={m.mock} /></div>
+    <div class="lg:sticky lg:top-28">{m.slug === 'applications' ? <ApplicantView /> : m.slug === 'review' ? <ReviewerView /> : m.slug === 'letters' ? <SecretariatView /> : <Mock label={m.nav} rows={m.mock} />}</div>
   </section>
   <section class="bg-slate-50 border-y border-slate-200"><div class="wrap py-14">
     <p class="eyebrow mark-stroke">Configured by you</p>
