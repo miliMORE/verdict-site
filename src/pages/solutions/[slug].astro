@@ -1,0 +1,8 @@
+---
+export const prerender = true;
+import SolutionPage from '../../layouts/SolutionPage.astro';
+import { SOLUTIONS, type Solution } from '../../data/solutions';
+export function getStaticPaths() { return SOLUTIONS.map(s => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props as { s: Solution };
+---
+<SolutionPage s={s} />

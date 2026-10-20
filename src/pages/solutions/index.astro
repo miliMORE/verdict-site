@@ -1,0 +1,12 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import WhoFor from '../../components/WhoFor.astro';
+import Cta from '../../components/Cta.astro';
+---
+<Base title="Solutions by committee type" description="VERDICT for university RECs and IRBs, hospital and research-institute committees, and independent and national RECs.">
+  <PageHero eyebrow="Solutions" title="One system, set up for your kind of committee." sub="The same study record and modules, configured for how your committee works." />
+  <section class="wrap py-16"><WhoFor /></section>
+  <Cta />
+</Base>

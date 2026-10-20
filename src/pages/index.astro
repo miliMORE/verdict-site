@@ -2,6 +2,7 @@
 import TileMark from '../components/TileMark.astro';
 import Base from '../layouts/Base.astro';
 import Mock from '../components/Mock.astro';
+import WhoFor from '../components/WhoFor.astro';
 import Walkthrough from '../components/Walkthrough.astro';
 import Cta from '../components/Cta.astro';
 import HeroBadge3D from '../components/HeroBadge3D.astro';
@@ -46,6 +47,12 @@ const roles = [
   <section class="border-b border-slate-200 bg-slate-50"><div class="wrap py-6">
     <ul class="flex flex-wrap justify-center gap-3">{chips.map(c => <li class="rounded-full bg-white border border-slate-200 px-4 py-2 text-sm font-medium text-navy shadow-sm"><span class="text-accent-dark mr-1.5">✓</span>{c}</li>)}</ul>
   </div></section>
+
+  <section class="wrap pt-20">
+    <p class="eyebrow mark-stroke">Who it's for</p>
+    <h2 class="h2 mt-2">Set up for your kind of committee.</h2>
+    <div class="mt-10"><WhoFor /></div>
+  </section>
 
   <section class="wrap py-20">
     <p class="eyebrow mark-stroke">Three connected experiences</p>

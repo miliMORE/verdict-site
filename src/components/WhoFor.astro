@@ -1,0 +1,5 @@
+---
+import TileMark from './TileMark.astro';
+import { SOLUTIONS } from '../data/solutions';
+---
+<div class="grid md:grid-cols-3 gap-6">{SOLUTIONS.map(s => <a href={`/solutions/${s.slug}`} class="card tile flex flex-col"><TileMark /><h3 class="text-xl font-semibold text-navy">{s.nav}</h3><p class="mt-2">{s.card}</p><span class="mt-auto pt-5 font-semibold text-brand-dark">Solutions for {s.nav.toLowerCase().replace(' & research institutes','')} →</span></a>)}</div>

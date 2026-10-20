@@ -8,8 +8,14 @@ export const PRODUCT_LINKS = [
   { label: 'Billing (optional)', href: '/product/billing', desc: 'Fees, invoices, waivers, receipts' },
   { label: 'Reports & audit', href: '/product/reporting', desc: 'Metrics, CSV exports, audit log' },
 ];
+export const SOLUTION_LINKS = [
+  { label: 'Universities', href: '/solutions/universities', desc: 'Student and staff applications in one queue' },
+  { label: 'Hospitals & research institutes', href: '/solutions/hospitals', desc: 'Full-board and expedited, meetings, letters' },
+  { label: 'Independent & national RECs', href: '/solutions/independent', desc: 'Any applicant, optional fees, verifiable letters' },
+];
 export const NAV: NavItem[] = [
   { label: 'Product', href: '/product', children: [{ label: 'All features', href: '/product', desc: 'Every module on one study record' }, ...PRODUCT_LINKS] },
+  { label: 'Solutions', href: '/solutions', children: [{ label: 'All solutions', href: '/solutions', desc: 'By committee type' }, ...SOLUTION_LINKS] },
   { label: 'How it works', href: '/how-it-works' },
   { label: 'Security', href: '/security' },
   { label: 'Committees', href: '/partners' },
@@ -21,4 +27,5 @@ export const CRUMB_LABELS: Record<string, string> = {
   product: 'Product', 'how-it-works': 'How it works', security: 'Security', partners: 'Committees', pricing: 'Pricing',
   contact: 'Contact', privacy: 'Privacy notice', terms: 'Terms of use', solutions: 'Solutions', resources: 'Resources', faq: 'FAQ', about: 'About',
   applications: 'Applications', review: 'Review', meetings: 'Meetings', letters: 'Decisions & letters', billing: 'Billing', reporting: 'Reports & audit',
+  universities: 'Universities', hospitals: 'Hospitals & research institutes', independent: 'Independent & national RECs',
 };

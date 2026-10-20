@@ -1,0 +1,33 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import TileMark from '../components/TileMark.astro';
+import { bySlug } from '../data/modules';
+import type { Solution } from '../data/solutions';
+const { s } = Astro.props as { s: Solution };
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title={s.title} description={s.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <PageHero eyebrow={s.nav} title={s.h1} sub={s.sub} />
+  <section class="wrap py-16">
+    <p class="eyebrow mark-stroke">What changes</p>
+    <h2 class="h2 mt-2">Three problems, and how VERDICT answers them.</h2>
+    <div class="mt-10 grid md:grid-cols-3 gap-6">{s.pairs.map(x => (
+      <div class="card tile" tabindex="0"><TileMark />
+        <p class="text-sm font-semibold uppercase tracking-wide text-slate-600">The problem</p><p class="mt-1 font-semibold text-navy text-lg">{x.p}</p>
+        <p class="mt-5 text-sm font-semibold uppercase tracking-wide text-brand-dark">With VERDICT</p><p class="mt-1" data-f={x.a.f}>{x.a.t}</p>
+      </div>))}</div>
+  </section>
+  <section class="bg-slate-50 border-y border-slate-200"><div class="wrap py-14">
+    <p class="eyebrow mark-stroke">Modules you’ll use most</p>
+    <div class="mt-6 grid md:grid-cols-3 gap-6">{s.modules.map(k => { const m = bySlug(k); return <a href={`/product/${m.slug}`} class="card tile block"><TileMark /><h3 class="font-semibold text-navy text-lg">{m.nav} →</h3><p class="mt-2">{m.sub}</p></a>; })}</div>
+    <p class="mt-8 text-lg">{s.note} <a href="/how-it-works" class="font-semibold text-brand-dark hover:underline">See how onboarding works →</a></p>
+  </div></section>
+  <section class="wrap py-14 max-w-3xl">
+    <h2 class="h2">Questions</h2>
+    <div class="mt-6 divide-y divide-slate-200 border-y border-slate-200">{s.faq.map(f => <details class="py-4"><summary class="cursor-pointer font-semibold text-navy">{f.q}</summary><p class="mt-2">{f.a}</p></details>)}</div>
+  </section>
+  <Cta />
+</Base>
