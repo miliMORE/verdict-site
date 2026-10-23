@@ -16,9 +16,9 @@ const showFilters = countries.length + types.length > 2;
     {ps.length > 3 && <div class="mb-10"><LogoWall /></div>}
     {showFilters && (
       <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter committees">
-        <button type="button" class="tab rounded-full px-4 py-2 text-sm font-semibold border border-slate-300" data-filter="all" aria-pressed="true">All</button>
-        {countries.map(c => <button type="button" class="tab rounded-full px-4 py-2 text-sm font-semibold border border-slate-300" data-filter={`c:${c}`} aria-pressed="false">{c}</button>)}
-        {types.map(t => <button type="button" class="tab rounded-full px-4 py-2 text-sm font-semibold border border-slate-300" data-filter={`t:${t}`} aria-pressed="false">{TYPE_LABEL[t]}</button>)}
+        <button type="button" class="tab rounded-full px-4 py-2 text-sm font-semibold border border-slate-300 aria-pressed:bg-brand-cta aria-pressed:text-white aria-pressed:border-brand-cta" data-filter="all" aria-pressed="true">All</button>
+        {countries.map(c => <button type="button" class="tab rounded-full px-4 py-2 text-sm font-semibold border border-slate-300 aria-pressed:bg-brand-cta aria-pressed:text-white aria-pressed:border-brand-cta" data-filter={`c:${c}`} aria-pressed="false">{c}</button>)}
+        {types.map(t => <button type="button" class="tab rounded-full px-4 py-2 text-sm font-semibold border border-slate-300 aria-pressed:bg-brand-cta aria-pressed:text-white aria-pressed:border-brand-cta" data-filter={`t:${t}`} aria-pressed="false">{TYPE_LABEL[t]}</button>)}
       </div>
     )}
     <h2 class="sr-only">Committees</h2>

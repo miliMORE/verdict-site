@@ -15,7 +15,7 @@ const steps = [
       <p class="eyebrow">Product walkthrough</p>
       <h2 class="h2 mt-2">One study, three seats at the table.</h2>
       <div role="tablist" aria-label="Walkthrough roles" class="mt-8 flex flex-wrap gap-2">
-        {steps.map((s, i) => <button role="tab" id={`${id}-tab-${s.k}`} aria-controls={`${id}-panel-${s.k}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="rounded-full px-4 py-2 text-sm font-semibold border border-slate-300 aria-selected:bg-brand aria-selected:text-white aria-selected:border-brand">{i + 1}. {s.t}</button>)}
+        {steps.map((s, i) => <button role="tab" id={`${id}-tab-${s.k}`} aria-controls={`${id}-panel-${s.k}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="rounded-full px-4 py-2 text-sm font-semibold border border-slate-300 aria-selected:bg-brand-cta aria-selected:text-white aria-selected:border-brand">{i + 1}. {s.t}</button>)}
       </div>
       <div class="wt-copy mt-6 min-h-[7rem]">{steps.map((s, i) => <div data-copy={i} hidden={i !== 0}><p class="text-xl font-semibold text-navy">{s.h}</p><p class="mt-2 text-lg">{s.b}</p></div>)}</div>
       <div class="wt-rail hidden lg:block mt-6 h-0.5 bg-slate-200 rounded" aria-hidden="true"><div class="wt-rail-fill h-full bg-brand rounded origin-left"></div></div>

@@ -19,6 +19,7 @@ export const NAV: NavItem[] = [
   { label: 'How it works', href: '/how-it-works' },
   { label: 'Security', href: '/security' },
   { label: 'Committees', href: '/partners' },
+  { label: 'Resources', href: '/resources' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Contact', href: '/contact' },
 ];
