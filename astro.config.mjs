@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://verdictethics.com',
-  // checkOrigin rejects even same-origin POSTs behind Railway's proxy (tested 14 Oct 2026: 403
+  // checkOrigin rejects even same-origin POSTs behind the reverse proxy (tested 14 Oct 2026: 403
   // with Origin https://verdictethics.com). Form is protected by Turnstile + honeypot + rate limit.
   security: { checkOrigin: false },
   // 'server' so middleware (www -> apex redirect) runs for every page; the Node

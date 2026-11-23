@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 const items = [
   ['Separate deployment and database per committee','Each committee runs on its own deployment with its own database. One committee\'s data is never stored with another\'s.'],
-  ['Hosting','VERDICT is hosted on Railway. The region is chosen per committee from the regions Railway offers: US West (California), US East (Virginia), EU West (Amsterdam) and Southeast Asia (Singapore). In-country hosting is not available today.'],
+  ['Hosting','VERDICT is deployed on reliable cloud infrastructure, managed by the Internet Congress team. The region is chosen per committee from the available regions: US West (California), US East (Virginia), EU West (Amsterdam) and Southeast Asia (Singapore). In-country hosting is not available today.'],
   ['Access control','Role-based permissions with configurable capabilities, sign-in attempt limits, password history and password reset.'],
   ['Audit trail','Key actions are recorded in an audit log that administrators can review.'],
   ['Verifiable documents','Approval letters, query letters and invoices can be checked by anyone on a public verification page.'],
@@ -15,11 +15,11 @@ const items = [
   <PageHero eyebrow="Security & data protection" title="Plain facts about how we protect your data." sub="We only describe what is true today. If you need more detail for a vendor review, ask us." />
   <section class="wrap py-16 grid md:grid-cols-2 gap-6">
     {items.map(([t, d]) => <div class="card tile" tabindex="0"><TileMark /><h2 class="text-lg font-semibold text-navy"><span class="text-accent-dark mr-2">✓</span>{t}</h2><p class="mt-2">{d}</p></div>)}
-    <!-- TODO [verify]: mention encryption at rest only after confirming Railway's current statement. -->
-    <!-- TODO [verify]: describe backups only once Railway backups + off-platform pg_dump are set up and a restore has been tested. -->
-    <!-- TODO [only once drafted]: controller/processor roles, DPA and sub-processor list (Railway, email provider) available on request. -->
+    <!-- TODO [verify]: mention encryption at rest only after confirming the host's current statement. -->
+    <!-- TODO [verify]: describe backups only once hosted backups and an off-platform pg_dump are set up and a restore has been tested. -->
+    <!-- TODO [only once drafted]: controller/processor roles, DPA and sub-processor list (hosting provider, email provider) available on request. -->
   </section>
-  <!-- Railway regions re-checked 20 Oct 2026 at docs.railway.com/deployments/regions. -->
+  <!-- Hosting regions re-checked 20 Oct 2026 against the provider's published region list. -->
   <section class="wrap pb-16 max-w-3xl">
     <h2 class="h2">What we don't offer yet</h2>
     <p class="mt-4">So your vendor review has no surprises, these are not available today:</p>
