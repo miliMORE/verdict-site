@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
+import { SITE } from '../../config';
 
 export const prerender = false;
 
-const FALLBACK = 'collinsmilimo47@gmail.com';
+const FALLBACK = SITE.email;
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
 const hits = new Map<string, number[]>(); // in-memory per-IP limiter (single instance)
