@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
 import { SITE } from '../../config';
+import { contactUnavailableWarning, decideContactConfig, UNAVAILABLE_MESSAGE } from '../../lib/contact-config';
 
 export const prerender = false;
 
@@ -23,14 +24,22 @@ function rateLimited(ip: string) {
   return list.length > MAX_PER_WINDOW;
 }
 
+function runtimeValue(name: string): string | undefined {
+  const value = process.env[name];
+  if (typeof value !== 'string') return undefined;
+  const trimmed = value.trim();
+  return trimmed === '' ? undefined : trimmed;
+}
+
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   const ip = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for')?.split(',')[0].trim() || clientAddress || 'unknown';
   if (rateLimited(ip)) return fail(429, 'Too many requests. Please try again later.');
 
-  const { RESEND_API_KEY, CONTACT_TO, TURNSTILE_SECRET, TURNSTILE_SITE_KEY, CONTACT_FROM } = process.env;
-  if (!RESEND_API_KEY || !CONTACT_TO || !TURNSTILE_SECRET || !TURNSTILE_SITE_KEY) {
-    console.error('[contact] missing env vars; form disabled');
-    return fail(503, 'Our contact form is temporarily unavailable.');
+  // Read env by name at request time so a production process sees host env, not build-time blanks.
+  const decision = decideContactConfig(process.env, import.meta.env.PROD);
+  if (!decision.ok) {
+    console.warn(contactUnavailableWarning(decision.missing));
+    return fail(503, UNAVAILABLE_MESSAGE);
   }
 
   let form: FormData;
@@ -44,23 +53,35 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!d.name || !d.organisation || !d.role || !d.country || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return fail(400, 'Please fill in all required fields.');
   if (form.get('consent') !== 'yes') return fail(400, 'Please accept the privacy notice.');
 
-  const token = get('cf-turnstile-response', 4096);
-  try {
-    const v = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: new URLSearchParams({ secret: TURNSTILE_SECRET, response: token, remoteip: ip }) });
-    const r = await v.json();
-    if (!r.success) return fail(400, 'Spam check failed. Please try again.');
-  } catch { return fail(502, 'Spam check unavailable.'); }
+  if (decision.turnstile) {
+    const secret = runtimeValue('TURNSTILE_SECRET');
+    if (!secret) {
+      console.warn(contactUnavailableWarning(['TURNSTILE_SECRET']));
+      return fail(503, UNAVAILABLE_MESSAGE);
+    }
+    const token = get('cf-turnstile-response', 4096);
+    try {
+      const v = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: new URLSearchParams({ secret, response: token, remoteip: ip }) });
+      const r = await v.json();
+      if (!r.success) return fail(400, 'Spam check failed. Please try again.');
+    } catch { return fail(502, 'Spam check unavailable.'); }
+  }
 
-  const from = CONTACT_FROM || 'VERDICT <onboarding@resend.dev>'; // TODO: set CONTACT_FROM to a verified verdictethics.com sender
+  const apiKey = runtimeValue('RESEND_API_KEY');
+  if (!apiKey) {
+    console.warn(contactUnavailableWarning(['RESEND_API_KEY']));
+    return fail(503, UNAVAILABLE_MESSAGE);
+  }
+
   const rows = Object.entries(d).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0"><b>${k}</b></td><td>${esc(v || '-').replace(/\n/g, '<br>')}</td></tr>`).join('');
   try {
-    const resend = new Resend(RESEND_API_KEY);
-    const { error } = await resend.emails.send({ from, to: CONTACT_TO.split(',').map((s) => s.trim()), replyTo: d.email, subject: `VERDICT ${d.topic || 'demo'} request: ${d.organisation}`, html: `<table>${rows}</table>` });
+    const resend = new Resend(apiKey);
+    const { error } = await resend.emails.send({ from: decision.from, to: decision.to, replyTo: d.email, subject: `VERDICT ${d.topic || 'demo'} request: ${d.organisation}`, html: `<table>${rows}</table>` });
     if (error) throw new Error(error.message);
     // Auto-reply (best effort)
-    await resend.emails.send({ from, to: d.email, subject: 'We received your VERDICT request', html: `<p>Hi ${esc(d.name)},</p><p>Thanks for getting in touch about VERDICT. We'll reply shortly to arrange a time.</p><p>The VERDICT team</p>` }).catch(() => {});
+    await resend.emails.send({ from: decision.from, to: d.email, subject: 'We received your VERDICT request', html: `<p>Hi ${esc(d.name)},</p><p>Thanks for getting in touch about VERDICT. We'll reply shortly to arrange a time.</p><p>The VERDICT team</p>` }).catch(() => {});
   } catch (e) {
-    console.error('[contact] send failed', e);
+    console.error('[contact] send failed', e instanceof Error ? e.message : 'send failed');
     return fail(502, 'We could not send your request.');
   }
   return json(200, { ok: true });

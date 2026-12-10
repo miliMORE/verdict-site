@@ -1,9 +1,11 @@
 ---
-export const prerender = false; // reads TURNSTILE_SITE_KEY at runtime
+export const prerender = false; // reads contact env at runtime
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../config';
-const siteKey = process.env.TURNSTILE_SITE_KEY || '';
+import { contactTurnstileSiteKey, decideContactConfig, UNAVAILABLE_MESSAGE } from '../lib/contact-config';
+const formUnavailable = !decideContactConfig(process.env, import.meta.env.PROD).ok;
+const siteKey = contactTurnstileSiteKey(process.env);
 const topic = Astro.url.searchParams.get('topic') || '';
 const presets: Record<string, string> = { security: 'Please send me your security pack.', pricing: 'I would like a quote for our committee.', committee: 'We would like to run our committee on VERDICT.' };
 const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('VERDICT demo request')}`;
@@ -12,6 +14,7 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('VERDICT demo 
   <PageHero eyebrow="Contact" title="Book a demo or ask us anything." sub="Tell us about your committee and we'll get back to you, usually within two working days." />
   <section class="wrap py-16 grid lg:grid-cols-3 gap-10">
     <form id="contact-form" class="lg:col-span-2 card grid sm:grid-cols-2 gap-5" method="post" action="/api/contact" novalidate>
+      {formUnavailable && <p class="sm:col-span-2 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-navy" role="status"><strong>Unavailable.</strong> {UNAVAILABLE_MESSAGE} Please email us at <a href={mailto} class="font-medium underline">{SITE.email}</a>.</p>}
       <label class="block">Name *<input class="field mt-1" name="name" required autocomplete="name" maxlength="120" /></label>
       <label class="block">Work email *<input class="field mt-1" type="email" name="email" required autocomplete="email" maxlength="200" /></label>
       <label class="block">Organisation *<input class="field mt-1" name="organisation" required autocomplete="organization" maxlength="200" /></label>
@@ -45,9 +48,11 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('VERDICT demo 
         if (res.ok && data.ok) { form.reset(); status.className = 'text-sm text-accent-dark font-medium'; status.textContent = 'Thank you, we have received your request and will be in touch.'; return; }
         throw new Error(data.error || 'Something went wrong.');
       } catch (err) {
-        status.className = 'text-sm text-red-700';
-        status.innerHTML = '';
-        status.append(document.createTextNode((err.message || 'We could not send your request.') + ' Please email us at '));
+        status.className = 'text-sm text-navy';
+        status.replaceChildren();
+        const label = document.createElement('strong');
+        label.textContent = 'Not sent. ';
+        status.append(label, document.createTextNode((err.message || 'We could not send your request.') + ' Please email us at '));
         const a = document.createElement('a'); a.href = mailto; a.textContent = email; a.className = 'underline font-medium'; status.append(a, '.');
       }
       if (window.turnstile) window.turnstile.reset();
