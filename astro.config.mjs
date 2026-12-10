@@ -13,7 +13,7 @@ export default defineConfig({
   output: 'server',
   adapter: node({ mode: 'standalone' }),
   integrations: [tailwind(), sitemap({
-    filter: (p) => !/\/(customers|api|404)(\/|$)/.test(new URL(p).pathname),
+    filter: (p) => !/\/(customers|api|404|healthz)(\/|$)/.test(new URL(p).pathname),
     // Match canonical URLs (no trailing slash except the root).
     serialize: (i) => ({ ...i, url: i.url.replace(/(.)\/$/, '$1') }),
   })],
