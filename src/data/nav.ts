@@ -1,4 +1,5 @@
 // Site navigation.
+import { gatedPartnersHref } from './partners';
 export type NavItem = { label: string; href: string; children?: { label: string; href: string; desc?: string }[] };
 export const PRODUCT_LINKS = [
   { label: 'Applications', href: '/product/applications', desc: 'Registration, submissions, amendments' },
@@ -18,7 +19,7 @@ export const NAV: NavItem[] = [
   { label: 'Solutions', href: '/solutions', children: [{ label: 'All solutions', href: '/solutions', desc: 'By committee type' }, ...SOLUTION_LINKS] },
   { label: 'How it works', href: '/how-it-works' },
   { label: 'Security', href: '/security' },
-  { label: 'Committees', href: '/partners' },
+  ...(gatedPartnersHref ? [{ label: 'Committees', href: gatedPartnersHref }] : []),
   { label: 'Resources', href: '/resources' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Contact', href: '/contact' },

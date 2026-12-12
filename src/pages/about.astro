@@ -3,8 +3,8 @@ export const prerender = true;
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Cta from '../components/Cta.astro';
-import { visible } from '../data/partners';
-const first = visible('listing')[0];
+import { gatedPartnersHref, gatedPartnersUsingLabel, visible } from '../data/partners';
+const first = gatedPartnersHref ? visible('listing')[0] : undefined;
 // Facts only.
 ---
 <Base title="About VERDICT" description="VERDICT is research ethics management software built around how a real committee screens, reviews, meets and decides.">
@@ -13,7 +13,7 @@ const first = visible('listing')[0];
     <p>VERDICT is built by <a href="https://internetcongress.org" class="font-semibold text-brand-dark hover:underline">Internet Congress Limited</a>. It started alongside an independent research ethics committee (REC) in Kenya{first ? <>, {first.name}, which runs on VERDICT today</> : ''}, and its features follow how a real committee screens, reviews, meets and decides.</p>
     <p>Every committee gets its own deployment, its own database and its own address, configured to its own forms, outcomes and SOPs.</p>
     <p>When you work with us, you speak directly with the team that builds VERDICT, and your onboarding is done with you, not handed to you.</p>
-    <p class="pt-2"><a href="/partners" class="font-semibold text-brand-dark hover:underline">Committees using VERDICT →</a></p>
+    {gatedPartnersHref && <p class="pt-2"><a href={gatedPartnersHref} class="font-semibold text-brand-dark hover:underline">{gatedPartnersUsingLabel} →</a></p>}
   </section>
   <Cta />
 </Base>
