@@ -14,5 +14,5 @@ const meta = [p.country, p.type && TYPE_LABEL[p.type], p.since && `Since ${p.sin
   <h3 class="mt-4 text-lg font-semibold text-navy">{p.name}</h3>
   <p class="mt-1 text-sm text-slate-500">{meta.join(' · ')}</p>
   {p.approved.quote && p.quote && <blockquote class="mt-4 border-l-4 border-accent pl-4 text-slate-700">“{p.quote.text}”{p.quote.by && <span class="block mt-2 text-sm font-semibold text-navy">{p.quote.by}{p.quote.role && `, ${p.quote.role}`}</span>}</blockquote>}
-  {p.approved.caseStudy && <a href={`/partners/${p.slug}`} class="mt-auto pt-5 font-semibold text-brand-dark hover:underline">Read the story →</a>}
+  {p.approved.caseStudy && p.caseStudyHref && <a href={p.caseStudyHref} class="mt-auto pt-5 font-semibold text-brand-dark hover:underline">Read the story →</a>}
 </article>

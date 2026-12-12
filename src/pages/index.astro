@@ -11,9 +11,8 @@ import HeroBadge3D from '../components/HeroBadge3D.astro';
 import MarkPattern from '../components/MarkPattern.astro';
 import CursorGlow from '../components/CursorGlow.astro';
 import MarkDivider from '../components/MarkDivider.astro';
-import LogoWall from '../components/LogoWall.astro';
 import PartnerCard from '../components/PartnerCard.astro';
-import { listed } from '../data/partners';
+import { gatedHeroLine, gatedPartnersHref, gatedSeePartnersLabel, listed } from '../data/partners';
 const partnerCards = listed().slice(0, 3);
 // F2/F3, F11, F6, F21 (feature map: plans/2026-10-20-verdict-site-content-upgrade.md, verified on VERDICT 0b496f6)
 const chips = ['Configurable workflows','Verifiable letters','Blind reviewer opinions','Separate database per committee'];
@@ -40,7 +39,7 @@ const roles = [
         <h1 class="h1" transition:name="hero-title">Ethics review, from submission to signed letter.</h1>
         <p class="mt-6 text-lg text-slate-300 max-w-xl">VERDICT gives research ethics committees, RECs and IRBs one shared record for applications, reviewer assignment, meetings, decisions and verifiable letters. It's configured to your SOPs, runs on its own database for each committee, and is used from any browser.</p>
         <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Book a demo</a><a href="/how-it-works" class="btn-ghost">See how it works</a></div>
-        <p class="mt-6 text-sm text-slate-400">Live with VIBRI ESRC, our first committee.</p>
+        {gatedHeroLine && <p class="mt-6 text-sm text-slate-400">{gatedHeroLine}</p>}
       </div>
       <Mock label="Study timeline"><HeroBadge3D slot="badge" class="w-12 sm:w-16 lg:w-20 shrink-0 -my-3" /></Mock>
     </div>
@@ -105,11 +104,11 @@ const roles = [
     });
   </script>
 
-  {partnerCards.length > 0 && (
+  {gatedPartnersHref && partnerCards.length > 0 && (
     <section class="wrap py-16">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div><p class="eyebrow mark-stroke">Committees</p><h2 class="h2 mt-2">Already running on VERDICT.</h2></div>
-        <a href="/partners" class="font-semibold text-brand-dark hover:underline">See committees using VERDICT →</a>
+        <a href={gatedPartnersHref} class="font-semibold text-brand-dark hover:underline">{gatedSeePartnersLabel}</a>
       </div>
       <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{partnerCards.map(p => <PartnerCard p={p} />)}</div>
     </section>

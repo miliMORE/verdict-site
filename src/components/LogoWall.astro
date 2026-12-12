@@ -1,7 +1,7 @@
 ---
-import { listed } from '../data/partners';
+import { gatedPartnersUsingLabel, listed } from '../data/partners';
 const ps = listed();
-const heading = ps.length >= 6 ? `Trusted by ${ps.length} committees` : 'Committees using VERDICT';
+const heading = ps.length >= 6 ? `Trusted by ${ps.length} committees` : gatedPartnersUsingLabel;
 const { dark = false } = Astro.props;
 ---
 {ps.length > 0 && (
