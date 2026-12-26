@@ -3,10 +3,11 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 const ROOT = 'dist/client';
-const BANNED = [/\bISO\s?\d*/g, /\bSOC ?2\b/gi, /\bHIPAA\b/g, /\bcompliant\b/gi, /\bSSO\b/g, /\btwo-factor\b/gi, /\bin-country\b/gi, /#1\b/g, /\bleading\b/gi, /\bcertified\b/gi];
+const BANNED = [/\bISO\s?\d*/g, /\bSOC ?2\b/gi, /\bHIPAA\b/g, /\bcompliant\b/gi, /\bSSO\b/g, /\bin-country\b/gi, /#1\b/g, /\bleading\b/gi, /\bcertified\b/gi];
 const ALLOW = [
-  'Single sign-on (SSO)', 'Two-factor sign-in', 'In-country hosting', 'In-country hosting is not available today',
+  'Single sign-on (SSO)', 'In-country hosting', 'In-country hosting is not available today',
   'Is there single sign-on or two-factor sign-in?', 'Is VERDICT certified?',
+  'Single sign-on (SSO) and SMS codes are not available today.',
 ];
 // Usage: node scripts/claims-lint.mjs            -> prerendered pages in dist/client (runs after build)
 //        node scripts/claims-lint.mjs <base-url> -> every URL in <base-url>/sitemap-0.xml (SSR pages too)

@@ -27,7 +27,7 @@ const roles = [
   { id: 'sec', t: 'Secretariat', b: ['Completeness checklists before review starts','Assign reviewers and see who has responded','Schedule meetings and send formal query letters'] },
   { id: 'rev', t: 'Reviewer', b: ['Accept or decline invitations in one click','A focused review form with configurable opinions','Your opinion stays blind to others until submitted'] },
   { id: 'app', t: 'Applicant', b: ['Clear required fields and document checklists','Study messages instead of scattered email','Track every submission from receipt to letter'] },
-  { id: 'it', t: 'IT & Data protection', b: ['One isolated deployment and database per committee','Role-based access and an audit log','Sign-in attempt limits, password history and reset'] },
+  { id: 'it', t: 'IT & Data protection', b: ['One isolated deployment and database per committee','Role-based access and an audit log','Sign-in attempt limits, password history and reset','Authenticator-app two-factor sign-in (required for super-admins), 30-day trusted devices and instant session revocation'] },
 ];
 ---
 <Base title="Home" description="Ethics review software for RECs and IRBs: submissions, blind review, meetings, decisions and verifiable letters, each committee on its own database.">
@@ -117,7 +117,7 @@ const roles = [
   <MarkDivider variant="white-to-navy" />
   <section class="bg-navy text-white overflow-hidden" data-glow><MarkPattern /><CursorGlow /><div class="wrap py-20 grid lg:grid-cols-2 gap-10 items-center">
     <div><p class="text-sm font-semibold uppercase tracking-wider text-accent">Security & data protection</p><h2 class="text-3xl sm:text-4xl font-bold mt-2">Your committee's data, kept to itself.</h2><p class="mt-4 text-slate-300">Every committee gets its own deployment and its own database. Access is role-based, key actions are written to an audit log, and every letter can be checked on a public verification page.</p><a href="/security" class="btn-ghost mt-6">Read about security</a></div>
-    <ul class="grid sm:grid-cols-2 gap-4">{['Separate database per committee','Role-based permissions','Audit log for administrators','Encryption in transit (HTTPS)'].map(x => <li class="rounded-xl bg-navy-800 border border-navy-700 p-5"><span class="text-accent mr-2">✓</span>{x}</li>)}</ul>
+    <ul class="grid sm:grid-cols-2 gap-4">{['Separate database per committee','Role-based permissions & two-factor sign-in','Audit log for administrators','Encryption in transit (HTTPS)'].map(x => <li class="rounded-xl bg-navy-800 border border-navy-700 p-5"><span class="text-accent mr-2">✓</span>{x}</li>)}</ul>
   </div></section>
 
   <section class="wrap py-20">
