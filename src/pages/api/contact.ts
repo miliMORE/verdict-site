@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
 import { SITE } from '../../config';
 import { contactUnavailableWarning, decideContactConfig, UNAVAILABLE_MESSAGE } from '../../lib/contact-config';
+import { buildContactAutoReplyEmail, buildContactNotificationEmail } from '../../lib/contact-email';
 
 export const prerender = false;
 
@@ -13,7 +14,6 @@ const hits = new Map<string, number[]>(); // in-memory per-IP limiter (single in
 const json = (status: number, body: object) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 const fail = (status: number, error: string) => json(status, { ok: false, error, mailto: FALLBACK });
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 function rateLimited(ip: string) {
   const now = Date.now();
@@ -73,13 +73,14 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return fail(503, UNAVAILABLE_MESSAGE);
   }
 
-  const rows = Object.entries(d).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0"><b>${k}</b></td><td>${esc(v || '-').replace(/\n/g, '<br>')}</td></tr>`).join('');
   try {
     const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({ from: decision.from, to: decision.to, replyTo: d.email, subject: `VERDICT ${d.topic || 'demo'} request: ${d.organisation}`, html: `<table>${rows}</table>` });
+    const notification = buildContactNotificationEmail(d);
+    const { error } = await resend.emails.send({ from: decision.from, to: decision.to, replyTo: d.email, subject: notification.subject, html: notification.html, text: notification.text });
     if (error) throw new Error(error.message);
     // Auto-reply (best effort)
-    await resend.emails.send({ from: decision.from, to: d.email, subject: 'We received your VERDICT request', html: `<p>Hi ${esc(d.name)},</p><p>Thanks for getting in touch about VERDICT. We'll reply shortly to arrange a time.</p><p>The VERDICT team</p>` }).catch(() => {});
+    const autoReply = buildContactAutoReplyEmail(d);
+    await resend.emails.send({ from: decision.from, to: d.email, subject: autoReply.subject, html: autoReply.html, text: autoReply.text }).catch(() => {});
   } catch (e) {
     console.error('[contact] send failed', e instanceof Error ? e.message : 'send failed');
     return fail(502, 'We could not send your request.');
